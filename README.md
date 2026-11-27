@@ -9,7 +9,7 @@ On a laptop, the phone app opens inside a device frame. On a phone it opens full
 
 **Improving the design or flows?** Start with [PROTOTYPE_CONTEXT.md](PROTOTYPE_CONTEXT.md). It covers the product, users, brand, every screen and flow, the data model, the rules to keep, known gaps, and a definition of done.
 
-Built for the Berkeley Haas EW & MBA 295A Demo Day (Dec 3, 2026). The firm, people and clients are fictional. The one real item is California's ADMT compliance date (Jan 1, 2027).
+Built for the Berkeley Haas EW & MBA 295A Demo Day (Dec 3, 2026). The firm and clients are fictional; the advisors in the app carry the names of the WealthBrain team (Esther-Grace Okonkwo, Malvika Singh, Mwengwe Mpekansambo, Qazybek Beken). The one real regulatory item is California's ADMT compliance date (Jan 1, 2027).
 
 ## What you can do
 

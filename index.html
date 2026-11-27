@@ -534,7 +534,7 @@ function suggestions(f){
 }
 function openAdd(prefill){
   S.lastFocus = document.activeElement;
-  S.form = prefill ? {name:'Nova Staffing Group', ind:'Staffing & recruiting', owner:'marcus', url:'novastaffing.example/privacy', read:true, mk:['CA','NY','EU'], uses:['auto','sensitive']}
+  S.form = prefill ? {name:'Nova Staffing Group', ind:'Staffing & recruiting', owner:'malvika', url:'novastaffing.example/privacy', read:true, mk:['CA','NY','EU'], uses:['auto','sensitive']}
                    : {name:'', ind:'', owner:ME, url:'', read:false, mk:[], uses:[]};
   S.sugOff = {}; renderAdd(); $('modal').classList.add('show');
   setTimeout(()=>{ const n=$('fName'); if(n) n.focus(); }, 30);
@@ -705,7 +705,7 @@ $('scrim').onclick = closeDrawer;
 /* ======================= Demo guide ======================= */
 $('guide').innerHTML = `
   <h5>Demo guide</h5>
-  <p>Fictional firm, people and clients. California’s ADMT date is real. Built for the Berkeley Haas EW 295A Demo Day.</p>
+  <p>The advisors are the WealthBrain team; the firm and clients are fictional. California’s ADMT date is real. Built for the Berkeley Haas EW 295A Demo Day.</p>
   <ol><li>Pick a signal and see which clients it affects and why.</li><li>Click “Review”, tick the checklist and queue the advisory. Try Edit draft and Undo too.</li><li>Click a client’s name for its profile.</li><li>Clients → Add client: paste a link, click Read, and watch the suggested rules.</li><li>Press / to search.</li></ol>
   <div class="label" style="margin:4px 0 6px">Jump to</div>
   <div class="jl"><a href="#signals">Signals &amp; actions</a><a href="#review-checked">Draft review</a><a href="#approved">Approved</a><a href="#all-handled">All handled</a><a href="#eu-launch">Client news</a><a href="#client-atlas">Client profile</a><a href="#clients">Clients</a><a href="#add-filled">Add client</a><a href="#advisories">Advisories</a><a href="#sources">Sources</a></div>

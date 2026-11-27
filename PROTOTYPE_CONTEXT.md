@@ -59,9 +59,12 @@ What the team asked the prototype to show:
 
 | Person (fictional) | Role | What they need |
 | --- | --- | --- |
-| Priya Raman | Principal; the signed-in user | See what changed overnight, which clients it affects, and approve the right next step quickly, with sources she can trust. |
-| Marcus Lee | Senior consultant | Owns some clients; drafts are routed to him. |
-| Elena García | Privacy counsel | Owns some clients; reviews legal wording. |
+| Esther-Grace Okonkwo | Principal; the signed-in user | See what changed overnight, which clients it affects, and approve the right next step quickly, with sources they can trust. Owns Atlas HR Cloud. |
+| Malvika Singh | Senior consultant | Owns Juniper Market and Cedar Health; drafts for those clients are routed to Malvika. |
+| Mwengwe Mpekansambo | Privacy counsel | Owns Brightline Software and Pioneer Lending; reviews legal wording. |
+| Qazybek Beken | Consultant | Owns Halo Learning. |
+
+These are the WealthBrain team's real names, used at the team's request; their firm roles are fictional. Each draft letter is signed by its client's owner.
 
 Firm: **Northlake Privacy Advisory**: 6 consultants, 24 clients (6 shown).
 
@@ -192,7 +195,7 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
 - **Bottom tab bar:** Signals (badge), Clients, Advisories, Sources.
 - **Root screens** have an app bar with the logo, a "Demo" tag, a search button and an avatar. **Pushed screens** have "‹ Back" and a centered title.
 - **Screens:**
-  - **Home:** "Good morning, Priya", the count of actions waiting, a tappable warm-grey pipeline card (Drafts → In review → To deliver), filter chips, and signal cards.
+  - **Home:** "Good morning, Esther-Grace", the count of actions waiting, a tappable warm-grey pipeline card (Drafts → In review → To deliver), filter chips, and signal cards.
   - **Signal detail:** tag, title, meta, "View source ↗", a "What changed" box and a confidence line. Then "Clients exposed · N" cards, each with logo, name (opens the profile), owner, status, why exposed, and a proposed-action box with **Review & approve** (full width) and **Dismiss**. Handled cards show a done line with Undo.
   - **Review draft:** full screen with the letter, sources and checklist. A sticky footer holds **Edit / Save** and **Approve & queue** (disabled until all three boxes are ticked). The tab bar is hidden on this screen.
   - **Clients:** a filter field, a list (logo, name, rules, count of open actions, chevron), and a floating **+** button for Add client.
@@ -283,7 +286,7 @@ assets/og.png         link-preview image (1200×630)
    - numbered citations in every draft.
 3. **Fictional data, clearly labeled.**
    - Keep the "Illustrative data" / "Demo" tag.
-   - The firm, people and clients are invented.
+   - The firm and clients are invented. The advisors use the WealthBrain team's own names (at the team's request), in fictional firm roles.
    - The only real fact used on purpose is California's ADMT compliance date (Jan 1, 2027, California Privacy Protection Agency). Real laws may be named as rules being watched (GDPR, EU AI Act, Colorado AI Act, NYC Local Law 144, COPPA, GLBA, WA My Health My Data), but **don't invent real regulator events, dates or quotes**, and don't use real company names or logos.
 4. **No photos of people.** Use initials avatars. Product imagery is fine: logos, icons, empty-state illustrations.
 5. **Brand:** keep the palette, the serif logo and the calm editorial tone. Color must keep meaning something.
@@ -312,7 +315,7 @@ These are prioritized suggestions, not decisions. Use judgment.
 ### User flow
 1. **First-run onboarding:** connect the firm, import the client list (CSV or CRM), set watched jurisdictions. Today the app starts already set up.
 2. **Client delivery is only a count.** The flow stops at "queued for delivery". Consider a delivery step: send via email or client portal, delivery confirmation, a client acknowledgement.
-3. **Assign and route.** Drafts could be assigned to the client owner, with "Needs Priya's sign-off" vs. "Marcus can approve" (approval rights by seniority).
+3. **Assign and route.** Drafts could be assigned to the client owner, with "Needs Esther-Grace's sign-off" vs. "Malvika can approve" (approval rights by seniority).
 4. **Batch actions.** When one signal affects many clients, let the advisor approve similar actions in bulk, while still showing each draft.
 5. **Show the change itself.** For official sources, a side-by-side or redline of the rule text ("what changed" vs. the previous version) would build trust.
 6. **Explain confidence.** Make "High confidence" expandable: which sources agree, when they were last checked, what is uncertain.

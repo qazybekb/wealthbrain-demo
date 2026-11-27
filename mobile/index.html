@@ -248,7 +248,7 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:9px 0 4px;line-he
       <li>Every action waits for an advisor: review the draft, tick the checklist, then queue it.</li>
       <li>Client profiles show what WealthBrain knows and which rules it watches.</li>
       <li>Add a client: paste a link, tap Read, and WealthBrain suggests the rules to watch.</li>
-      <li>Firm, people and clients are fictional. California’s ADMT date (Jan 1, 2027) is real.</li>
+      <li>The advisors are the WealthBrain team; the firm and clients are fictional. California’s ADMT date (Jan 1, 2027) is real.</li>
     </ul>
   </aside>
 </div>
@@ -292,7 +292,7 @@ function homeView(){
   const p=pipe(), w=pendingRows().length;
   const vis=SIGNALS.map((g,i)=>[g,i]).filter(([g])=>S.filter==='all'||g.kind===S.filter);
   const screened=SIGNALS.length+SCREENED.reduce((n,s)=>n+s[1],0);
-  return `<h1>Good morning, Priya</h1><p class="sub">Mon, Nov 30 · ${screened} signals screened · ${w?`${w} action${w>1?'s':''} waiting for you`:'nothing waiting for you'}</p>
+  return `<h1>Good morning, ${PEOPLE[ME].name.split(' ')[0]}</h1><p class="sub">Mon, Nov 30 · ${screened} signals screened · ${w?`${w} action${w>1?'s':''} waiting for you`:'nothing waiting for you'}</p>
    <button class="pipecard" data-tab="advisories" aria-label="Open advisories"><div><b>${p.draft}</b><span>Drafts</span></div><i>→</i><div><b>${p.review}</b><span>In review</span></div><i>→</i><div><b>${p.delivery}</b><span>To deliver</span></div></button>
    <div class="filters" role="group" aria-label="Filter signals">${[['all','All signals'],['official','Official sources'],['client','Client news']].map(f=>`<button data-filter="${f[0]}" class="${S.filter===f[0]?'on':''}" aria-pressed="${S.filter===f[0]}">${f[1]}</button>`).join('')}</div>
    ${vis.map(([g,i])=>`<button class="sig" data-push="signal:${i}"><span class="chip ${g.tone}">${g.tag}</span><h3>${g.title}</h3><div class="meta">${g.meta}</div>
@@ -493,7 +493,7 @@ function applyHash(){
     case 'draft-checked': S.stack=[{v:'signal:0'},{v:'draft:admt:0'}]; S.checks=[true,true,true]; break;
     case 'approved': S.st['admt:0']='queued'; S.stack=[{v:'signal:0'}]; break;
     case 'client-atlas': S.tab='clients'; S.stack=[{v:'client:atlas'}]; break;
-    case 'add-filled': S.tab='clients'; S.form={name:'Nova Staffing Group',ind:'Staffing & recruiting',owner:'marcus',url:'novastaffing.example/privacy',read:true,mk:['CA','NY','EU'],uses:['auto','sensitive']}; S.sugOff={}; S.stack=[{v:'add'}]; break;
+    case 'add-filled': S.tab='clients'; S.form={name:'Nova Staffing Group',ind:'Staffing & recruiting',owner:'malvika',url:'novastaffing.example/privacy',read:true,mk:['CA','NY','EU'],uses:['auto','sensitive']}; S.sugOff={}; S.stack=[{v:'add'}]; break;
     case 'search': S.q='ADMT'; S.stack=[{v:'search'}]; break;
     case 'clients': case 'advisories': case 'sources': S.tab=h; break;
   }
