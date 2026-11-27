@@ -279,7 +279,8 @@ td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line2);vertical-align:
 <button class="guide-btn" id="guideBtn" aria-expanded="false">Demo guide</button>
 <div class="guide" id="guide"></div>
 
-<script src="assets/data.js"></script>
+<!-- Bump ?v= whenever assets/data.js changes: GitHub Pages lets browsers cache it for 10 minutes. -->
+<script src="assets/data.js?v=2026-11-27b"></script>
 <script>
 /* ======================= State ======================= */
 const S = {route:'signals', sel:0, filter:'all', st:{}, edits:{}, checks:[false,false,false], editing:false,

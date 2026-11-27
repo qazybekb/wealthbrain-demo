@@ -61,4 +61,6 @@ Phone (under `mobile/`):
 
 **Design:** IBM Plex Sans for the interface; Source Serif 4 for the logo, signal headlines and draft letters. Colors follow "one color, one job": ink, paper and warm greys for structure, text and all labels (outlined grey tags); the deck's yellow, lavender and blue only as status dots that match slide 4 (green for approved); lavender also for the "Brain" in the logo. Purple is welcome as a solid brand or status color, never as tinted backgrounds, violet text or side bars. Client logos show in grey ink in lists and in color on the client profile.
 
+When you change `assets/data.js`, bump the `?v=` on its `<script>` tag in both `index.html` and `mobile/index.html`; otherwise browsers may keep the old data for up to 10 minutes.
+
 These are static files with no build step. To run locally, open `index.html`, or serve the folder with `python3 -m http.server`.
