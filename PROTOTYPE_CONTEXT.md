@@ -89,6 +89,33 @@ Context of use:
 
 Each accent has a `-soft` background and an `-ink` text variant, used for status pills.
 
+### Why these colors
+
+- **They come from the team's Demo Day deck, not a new palette.** The team asked for the colors on slide 2 to be used. The values were read from the deck's slides:
+  - **lavender `#BDB4F3`:** the "Brain" in the logo and slide 2's "At a large firm" label;
+  - **pale yellow `#F5E9A0`:** slide 2's "In boutique advisory" label;
+  - **near-black, off-white and warm grey** (`#1F1E1B`, `#FAFAF8`, `#F0EFEA`): the deck's text and backgrounds;
+  - **blue `#ABC4ED`:** slide 4.
+- **Status colors copy slide 4.** Slide 4's mock-up colors each exposed client, and the app keeps the same codes so the live demo matches the slide before it:
+  - yellow = "Needs scope review";
+  - lavender = "Possible risk assessment";
+  - blue = "Further facts required".
+
+  The green pipeline strip copies slide 4's "Draft advisory → Human review → Client delivery" bar. Its green (`#B7DCC4`) is an approximation of the slide's color, not a sampled value; adjust it if the deck's exact green differs.
+- **Color carries meaning, never decoration.**
+  - Lavender = brand, official sources and the current selection.
+  - Yellow = client news, "needs attention" and the "Illustrative data" tag.
+  - Blue = product updates and "facts needed".
+  - Green = approved or queued, and the pipeline.
+  - Near-black is reserved for the one primary action in each row or screen, so the next step is always obvious.
+- **Added for readability, not taken from the deck.**
+  - The deck's pastels are too light for small text, so each accent gets a darker `-ink` text shade on a pale `-soft` fill. Status pills meet WCAG AA contrast this way.
+  - `--focus` (`#7C6FD6`, a deeper lavender) is the keyboard focus ring.
+- **Client logo colors** (teal `#1E6F72`, green `#2F6B3F`, orange `#E0782F`, sage `#5E8C6A`, navy `#24395E`, coral `#E0675A`) were picked to stay clearly apart from the status colors, so a client logo never reads as a status.
+- **One deliberate trade-off:** the lavender "Brain" in the logo has low contrast on the off-white background. It is kept because it is the brand mark, and it is never used for body text.
+
+If you change a color, keep these meanings, keep slide 4 and the app matching, and re-check the contrast of every status pill.
+
 - **Logo:** the word "WealthBrain" in a serif (Source Serif 4, weight 600). "Wealth" is `#1F1E1B` and "Brain" is lavender `#BDB4F3`. There is no symbol mark; the favicon is a lavender "W" on a near-black rounded square.
 - **Type:** UI uses the system sans stack (`-apple-system, Segoe UI, Helvetica Neue, Arial`); the serif is used only for the logo. Body text is 14px on desktop and 15px on the phone.
 - **Feel:** calm, editorial, enterprise. It uses plenty of white space and thin borders, with rounded corners of 10–16px. Color is used for meaning (source type, status), not decoration.
