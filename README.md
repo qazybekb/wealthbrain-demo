@@ -59,6 +59,6 @@ Phone (under `mobile/`):
 - **`assets/data.js`:** the fictional data both apps share: clients, signals and drafts.
 - **`assets/logos/`:** the fictional client logo marks (shown on the Clients page and client profiles).
 
-**Design:** IBM Plex Sans for the interface; Source Serif 4 for the logo, signal headlines and draft letters. The deck's colors are used the way the deck uses them: lavender for the "Brain" in the logo and the "Official source" label, yellow, lavender and blue status dots that match slide 4, the green "Draft advisory → Human review → Client delivery" strip, and the yellow "Illustrative data" tag. No tinted fills or side bars.
+**Design:** IBM Plex Sans for the interface; Source Serif 4 for the logo, signal headlines and draft letters. Colors follow "one color, one job": ink, paper and warm greys for structure, text and all labels (outlined grey tags); the deck's yellow, lavender and blue only as status dots that match slide 4 (green for approved); lavender also for the "Brain" in the logo. Purple is welcome as a solid brand or status color, never as tinted backgrounds, violet text or side bars. Client logos show in grey ink in lists and in color on the client profile.
 
 These are static files with no build step. To run locally, open `index.html`, or serve the folder with `python3 -m http.server`.

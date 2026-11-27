@@ -81,13 +81,19 @@ Context of use:
 | `--ink` | `#1F1E1B` | Text, primary buttons (near-black) |
 | `--body` / `--muted` / `--faint` | `#3B3A36` / `#6B6A64` / `#9A9992` | Body text, secondary text, hints |
 | `--line` | `#E3E2DB` | Borders |
-| `--lav` | `#BDB4F3` | Brand lavender: "Brain" in the logo, the flat "Official source" label, the "Possible risk assessment" status dot |
-| `--yel` | `#F5E9A0` | Pale yellow: client-news label, "Illustrative data" tag, "Needs scope review" status dot |
-| `--blue` | `#ABC4ED` | Product-update label, "Further facts required" status dot |
-| `--green` | `#B7DCC4` | Pipeline strip, "Approved · queued" status dot |
+| `--lav` | `#BDB4F3` | Brand lavender: "Brain" in the logo, and the "Possible risk assessment" status dot |
+| `--yel` | `#F5E9A0` | "Needs scope review" status dot |
+| `--blue` | `#ABC4ED` | "Further facts required" status dot |
+| `--green` | `#B7DCC4` | "Approved · queued" status dot |
 | `--sel` | `#ECEBE5` | Selected inbox row (warm grey, no colour) |
 
-The focus ring is near-black (`--ink`). Since the Nov 27 redesign the deck colours appear only as **flat labels with black text**, **status dots** next to plain text, and the **green pipeline strip**, the way the deck itself uses them. There are no tinted fills, no violet text and no coloured side bars ("AI purple" was the main reason the earlier version read as a toy).
+The focus ring is near-black (`--ink`).
+
+**Rule: one colour, one job** (Nov 27 redesign, approved by the owner):
+- **Ink, paper and warm greys** carry structure, text, buttons and **every label**. Source type ("Official source", "Client news", "Product update"), "Illustrative data" and "New" are outlined grey tags. The pipeline strip is warm grey (`--side`); the owner asked for it not to be green.
+- **Yellow, lavender and blue are status only**, in slide 4's code, as 10px dots with a dark outline next to plain text. Green marks approved items.
+- **Purple is welcome, used solidly**: the "Brain" in the logo and the risk-assessment dot. It must never come back as a tinted background, violet text or a coloured side bar; that treatment ("AI purple") was the main reason the earlier version read as a toy.
+- **Client logos** show in grey ink in tables, lists and search, and in full colour only on the client profile, so a brand colour never reads as a status or warning.
 
 ### Why these colors
 
@@ -101,12 +107,12 @@ The focus ring is near-black (`--ink`). Since the Nov 27 redesign the deck colou
   - lavender = "Possible risk assessment";
   - blue = "Further facts required".
 
-  The green pipeline strip copies slide 4's "Draft advisory → Human review → Client delivery" bar. Its green (`#B7DCC4`) is an approximation of the slide's color, not a sampled value; adjust it if the deck's exact green differs.
+  The pipeline strip keeps slide 4's "Draft advisory → Human review → Client delivery" wording, but it is warm grey rather than slide 4's green (owner's choice, Nov 27). Green (`#B7DCC4`, an approximation of the slide's color) now marks only approved items.
 - **Color carries meaning, never decoration.**
-  - Lavender = brand, official sources and the current selection.
-  - Yellow = client news, "needs attention" and the "Illustrative data" tag.
+  - Lavender = brand ("Brain") and the "possible risk assessment" status.
+  - Yellow = "needs scope review".
   - Blue = product updates and "facts needed".
-  - Green = approved or queued, and the pipeline.
+  - Green = approved or queued.
   - Near-black is reserved for the one primary action in each row or screen, so the next step is always obvious.
 - **Added for readability, not taken from the deck.**
   - The deck's pastels are too light for text, so text is always near-black or warm grey; the pastels only fill labels (black text on them passes WCAG AA) and status dots (each with a thin dark outline).
@@ -137,7 +143,7 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
   - the firm name.
 - **Top bar:**
   - search box (press `/` to focus; arrow keys and Enter pick a result; results are signals and clients);
-  - a yellow "Illustrative data" tag;
+  - an outlined "Illustrative data" tag;
   - the signed-in user (name, role, avatar).
 - **Pages:**
   1. **Signals & actions (home):**
@@ -146,7 +152,7 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
      - Right column: a flat source label and the agency, the headline in serif, a meta line (effective date, **days left**, confidence, what it rests on, "View source ↗" for official sources) and "What changed".
      - **Client exposure** table, **sorted by due date**, with one primary button "Review N drafts". Columns: Client (name opens the profile, status dot underneath), Why exposed, Proposed action (with draft type and hours saved), Owner, Due, and row actions **Review** and **Dismiss**. Edit lives in the draft drawer.
      - When a row is handled its status becomes "Approved · queued for delivery" (View, Undo) or "Dismissed" (Undo, row muted).
-     - Below the table, the green **pipeline strip**: "Draft advisory N → Human review N → Client delivery N · Nothing reaches a client without advisor approval". It links to Advisories.
+     - Below the table, the warm-grey **pipeline strip**: "Draft advisory N → Human review N → Client delivery N · Nothing reaches a client without advisor approval". It links to Advisories.
      - When every row of a signal is handled, a plain "All clients handled for this signal" line appears.
   2. **Clients:**
      - Table: client, industry, markets (chips), regulations watched (chips), owner, open actions, last advisory.
@@ -186,7 +192,7 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
 - **Bottom tab bar:** Signals (badge), Clients, Advisories, Sources.
 - **Root screens** have an app bar with the logo, a "Demo" tag, a search button and an avatar. **Pushed screens** have "‹ Back" and a centered title.
 - **Screens:**
-  - **Home:** "Good morning, Priya", the count of actions waiting, a tappable green pipeline card (Drafts → In review → To deliver), filter chips, and signal cards.
+  - **Home:** "Good morning, Priya", the count of actions waiting, a tappable warm-grey pipeline card (Drafts → In review → To deliver), filter chips, and signal cards.
   - **Signal detail:** tag, title, meta, "View source ↗", a "What changed" box and a confidence line. Then "Clients exposed · N" cards, each with logo, name (opens the profile), owner, status, why exposed, and a proposed-action box with **Review & approve** (full width) and **Dismiss**. Handled cards show a done line with Undo.
   - **Review draft:** full screen with the letter, sources and checklist. A sticky footer holds **Edit / Save** and **Approve & queue** (disabled until all three boxes are ticked). The tab bar is hidden on this screen.
   - **Clients:** a filter field, a list (logo, name, rules, count of open actions, chevron), and a floating **+** button for Add client.
@@ -206,7 +212,7 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
 3. **Edit before approving:** Juniper Market → Review → Edit draft. Change the text, tick the checklist (edits are kept), save ("Edited by you"), approve. Closing the drawer while editing also keeps the edits.
 4. **Dismiss:** Brightline → Dismiss. The row turns grey with Undo, and the signal becomes "✓ Handled" when nothing is pending.
 5. **Client context:** click a client name to open the profile. It shows what WealthBrain knows, the rules watched and their reasons, the actions, and the signals.
-6. **Add a client:** Clients → + Add client. Enter a name and industry, paste a document link, click Read (findings appear and data-use boxes tick), pick markets, and watch the suggested rules update. Switch one off, then save. The new row appears with a yellow "New" label and a toast with Undo, and its profile can be opened.
+6. **Add a client:** Clients → + Add client. Enter a name and industry, paste a document link, click Read (findings appear and data-use boxes tick), pick markets, and watch the suggested rules update. Switch one off, then save. The new row appears with an outlined "New" label and a toast with Undo, and its profile can be opened.
 7. **Find things:** search ("ADMT", "Atlas", "GDPR"), or filter signals by type.
 
 ---
