@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAF8">
+<title>WealthBrain · Phone</title>
+<meta name="description" content="WealthBrain phone prototype: approve client advisories on the go. Fictional data.">
+<meta property="og:title" content="WealthBrain · Phone prototype">
+<meta property="og:description" content="One regulatory signal becomes an advisor-reviewed action, on your phone. Fictional data.">
+<meta property="og:image" content="https://qazybekb.github.io/wealthbrain-demo/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1E1B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23BDB4F3'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF8; --panel:#FFFFFF; --side:#F0EFEA; --ink:#1F1E1B; --body:#3B3A36; --muted:#6B6A64; --faint:#9A9992; --line:#E3E2DB; --line2:#F0EFEA;
+  --lav:#BDB4F3; --lav-soft:#F3F1FD; --lav-ink:#43389A; --yel:#F5E9A0; --yel-soft:#FBF6D6; --yel-ink:#5E5000;
+  --blue:#ABC4ED; --blue-soft:#EDF3FC; --blue-ink:#1F3F73; --green:#B7DCC4; --green-soft:#EAF5EE; --green-ink:#1D5434; --focus:#7C6FD6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;color:var(--ink);background:#E9E8E2;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:8px}
+
+/* stage: phone frame on wide screens, full screen on phones */
+.stage{min-height:100vh;display:grid;grid-template-columns:1fr 390px 1fr;gap:48px;align-items:center;padding:28px 36px}
+.panel{max-width:300px;font-size:13.5px;color:var(--body)}
+.panel.l{justify-self:end}
+.panel h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:26px;margin:0 0 2px;color:var(--ink)}
+.panel h1 span{color:#9D90EC}
+.panel .k{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.panel ol,.panel ul{margin:0;padding-left:18px} .panel li{margin-bottom:6px}
+.jl{display:flex;flex-wrap:wrap;gap:6px}
+.jl a{font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;text-decoration:none;font-weight:600}
+.jl a:hover{background:#F6F5F1}
+.panel .desk{display:inline-block;margin-top:14px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--lav)}
+.device{width:390px;height:844px;border-radius:56px;background:#141413;padding:11px;box-shadow:0 30px 70px rgba(0,0,0,.22),0 0 0 1px #2a2a28 inset}
+.screen{width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.statusbar{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0;font-weight:600;font-size:15px;position:relative}
+.statusbar .island{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:118px;height:33px;border-radius:20px;background:#141413}
+.statusbar .icons{display:flex;gap:6px;align-items:center}
+.statusbar svg{height:12px}
+@media (max-width:860px){
+  body{background:var(--bg)}
+  .stage{display:block;padding:0}
+  .panel{display:none}
+  .device{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0}
+  .statusbar{display:none}
+}
+
+/* app chrome */
+.appbar{height:50px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid transparent}
+.appbar.sub{border-bottom-color:var(--line)}
+.logo{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.3px}
+.logo span{color:var(--lav)}
+.appbar .sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:0;background:none;display:grid;place-items:center}
+.icon-btn:active{background:#EFEEE8}
+.icon-btn svg{width:21px;height:21px;stroke:var(--ink);fill:none;stroke-width:1.9}
+.back{border:0;background:none;display:flex;align-items:center;gap:2px;font-size:16px;color:var(--lav-ink);font-weight:600;padding:6px 4px 6px 0}
+.back svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2}
+.atitle{font-weight:700;font-size:16px;position:absolute;left:50%;transform:translateX(-50%);max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ini{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:11.5px;font-weight:700;flex:none}
+.ini.sm{width:22px;height:22px;font-size:9.5px}
+.body{flex:1;overflow:auto;padding:6px 16px 24px;-webkit-overflow-scrolling:touch}
+.body.withfoot{padding-bottom:110px}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(250,250,248,.96);backdrop-filter:blur(10px);padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--faint);padding:4px 0;position:relative}
+.tabbar button.on{color:var(--ink)}
+.tabbar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tabbar .badge{position:absolute;top:0;left:calc(50% + 6px);background:var(--lav);color:var(--ink);font-size:10.5px;font-weight:700;border-radius:9px;padding:0 6px;line-height:17px}
+.footer{position:absolute;left:0;right:0;bottom:0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(250,250,248,0),var(--bg) 22%);display:flex;gap:10px;align-items:center}
+.footer .hint{font-size:12px;color:var(--muted);text-align:center;width:100%;position:absolute;top:-6px;left:0}
+
+/* type & bits */
+h1{font-size:25px;letter-spacing:-.4px;margin:8px 0 2px;line-height:1.2}
+h2{font-size:21px;letter-spacing:-.3px;margin:10px 0 4px;line-height:1.25}
+.sub{color:var(--muted);font-size:13.5px;margin:0}
+.label{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:20px 0 9px}
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.chip.lav{background:var(--lav)} .chip.yel{background:var(--yel)} .chip.blue{background:var(--blue)} .chip.green{background:var(--green)}
+.status{font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%}
+.status.yel{background:var(--yel-soft);color:var(--yel-ink)} .status.yel::before{background:#E2CC4A}
+.status.lav{background:var(--lav-soft);color:var(--lav-ink)} .status.lav::before{background:#9D90EC}
+.status.blue{background:var(--blue-soft);color:var(--blue-ink)} .status.blue::before{background:#7EA3E0}
+.status.green{background:var(--green-soft);color:var(--green-ink)} .status.green::before{background:#6DB58A}
+.status.gray{background:#EFEEE8;color:var(--muted)} .status.gray::before{background:#B9B8B0}
+.conf{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px}
+.conf i{width:8px;height:8px;border-radius:50%;background:#6DB58A}
+.conf i.mid{background:#E2CC4A}
+.cl-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:none;overflow:hidden}
+.cl-ico.has-logo{background:#fff!important;border:1px solid var(--line)}
+.cl-ico img{width:100%;height:100%;object-fit:contain;padding:5px}
+.cl-ico.has-logo b{display:none}
+.cl-ico.sm{width:30px;height:30px;border-radius:9px;font-size:11px}
+.cl-ico.xl{width:56px;height:56px;border-radius:15px;font-size:18px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:600;min-height:44px}
+.btn:active{background:#F2F1EC}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:active{background:#000}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+.btn.wide{flex:1}
+.btn[disabled]{opacity:.35}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+
+/* signals */
+.pipecard{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--green);border:0;border-radius:16px;padding:12px 16px;margin-top:14px;text-align:left}
+.pipecard div b{display:block;font-size:21px;letter-spacing:-.3px}
+.pipecard div span{font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#2F4A3A}
+.pipecard i{font-style:normal;opacity:.5}
+.filters{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 4px;padding:0 16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--body)}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sig{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-top:10px}
+.sig:active{background:#FBFBF8}
+.sig h3{font-size:16px;line-height:1.3;margin:9px 0 4px}
+.sig .meta{font-size:13px;color:var(--muted)}
+.sig .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px}
+.sig .n{font-weight:600}
+.sig .handled{color:var(--green-ink);font-weight:600}
+.watch{font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px}
+.meta2{font-size:13px;color:var(--muted)}
+.srclink{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--lav)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-top:14px;font-size:14px;color:var(--body)}
+.trustrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}
+.trustrow b{color:var(--ink)}
+.mrow{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.mtop{display:flex;gap:11px;align-items:center}
+.nm{border:0;background:none;padding:0;font-weight:700;font-size:15.5px;text-align:left}
+.mtop small{display:block;color:var(--muted);font-size:12.5px}
+.mrow .status{margin-top:10px}
+.why{font-size:13.5px;color:var(--body);margin:8px 0 0}
+.why b{color:var(--muted);font-weight:600}
+.mprop{background:var(--lav-soft);border-radius:13px;padding:11px 12px;margin-top:10px}
+.mprop small{display:block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--lav-ink)}
+.mprop b{display:block;font-size:14.5px;margin:2px 0 10px}
+.btns{display:flex;gap:8px}
+.done{margin-top:10px;font-size:13.5px;color:var(--green-ink);background:var(--green-soft);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.done.gray{color:var(--muted);background:#F4F3EF}
+.done .btn{margin-left:auto;min-height:36px;padding:6px 12px;font-size:13.5px}
+.caught{display:flex;align-items:center;gap:12px;background:var(--green-soft);border-radius:16px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
+.caught img{width:64px;height:64px;object-fit:contain;flex:none}
+.caught b{display:block}
+
+/* draft */
+.metarow{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:8px 0 12px}
+.metarow b{color:var(--ink);font-weight:600}
+.letter{border:1px solid var(--line);border-radius:16px;padding:15px 16px;font-size:14.5px;color:#2B2A27;background:#FFFEFB}
+.letter[contenteditable=true]{outline:2px solid var(--lav);background:#fff}
+.letter .subj{font-weight:700;margin-bottom:10px}
+.letter p{margin:0 0 9px} .letter ol{margin:0 0 9px;padding-left:20px} .letter li{margin-bottom:4px}
+.letter sup{color:var(--lav-ink);font-weight:700;line-height:0}
+.srcs{margin-top:10px;font-size:12.5px;color:var(--muted)} .srcs div{margin-bottom:4px} .srcs b{color:var(--ink)}
+.checks label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2);font-size:14.5px;min-height:48px}
+.checks input{width:22px;height:22px;accent-color:#1F1E1B;flex:none}
+
+/* lists */
+.lrow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line2);padding:12px 2px;text-align:left}
+.lrow:last-child{border-bottom:0}
+.lrow:active{background:#F6F5F1}
+.lrow .tx{flex:1;min-width:0}
+.lrow b{display:block;font-size:15px}
+.lrow small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .chev{width:16px;height:16px;stroke:var(--faint);fill:none;stroke-width:2;flex:none}
+.cnt{font-size:12px;font-weight:700;background:var(--lav);border-radius:10px;padding:1px 8px}
+.listcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:2px 14px}
+.field{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-top:10px}
+.field svg{width:18px;height:18px;stroke:var(--faint);fill:none;stroke-width:1.9;flex:none}
+.field input{border:0;outline:0;background:none;font:inherit;padding:11px 0;width:100%}
+.field:focus-within{border-color:var(--focus)}
+.fab{position:absolute;right:18px;bottom:96px;width:56px;height:56px;border-radius:18px;border:0;background:var(--ink);color:#fff;font-size:28px;line-height:1;box-shadow:0 8px 22px rgba(0,0,0,.22);z-index:3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.stat b{display:block;font-size:22px} .stat span{font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:8px 12px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.bul{margin:0;padding-left:18px} .bul li{margin-bottom:3px}
+.mk{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:0 4px 4px 0;background:#fff}
+.reg{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 13px;margin-bottom:7px}
+.reg b{display:block;font-size:14.5px} .reg span{font-size:13px;color:var(--muted)}
+.doc{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:3px 9px;margin:0 6px 6px 0;background:#fff}
+.empty{font-size:13.5px;color:var(--faint);border:1px dashed #D6D5CD;border-radius:13px;padding:16px;text-align:center}
+
+/* form */
+.f{display:block;margin-top:14px}
+.f > span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.f input[type=text],.f select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus{outline:0;border-color:var(--focus)}
+.docrow{display:flex;gap:8px} .docrow input{flex:1}
+.found{margin-top:8px;background:var(--lav-soft);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--lav-ink)}
+.found ul{margin:4px 0 0;padding-left:18px;color:var(--body)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.toggles button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;min-width:52px}
+.toggles button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cb{display:flex;gap:12px;align-items:center;font-size:14.5px;padding:9px 0;min-height:44px}
+.cb input{width:22px;height:22px;accent-color:#1F1E1B;flex:none}
+.sg{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:8px;display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left}
+.sg.off{opacity:.45}
+.sg .tick{width:20px;height:20px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;flex:none;margin-top:1px}
+.sg.off .tick{background:#fff;border:1.5px solid #C9C8C0;color:transparent}
+.sg b{display:block;font-size:14.5px} .sg span{font-size:13px;color:var(--muted)}
+
+/* toast */
+.toast{position:absolute;left:16px;right:16px;bottom:88px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9;opacity:0;transform:translateY(12px);transition:all .2s;pointer-events:none}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast.high{bottom:96px}
+.toast button{border:0;background:none;color:var(--lav);font-weight:700;font-size:14px}
+.illu{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;background:var(--yel);color:var(--yel-ink);border-radius:6px;padding:2px 7px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="panel l">
+    <h1>Wealth<span>Brain</span></h1>
+    <div>Phone prototype · approve client advisories on the go</div>
+    <div class="k">Try this</div>
+    <ol>
+      <li>Open the California ADMT signal and see which clients it affects.</li>
+      <li>Tap “Review &amp; approve”, tick the checklist and queue the memo. Undo works.</li>
+      <li>Tap a client’s name for its profile.</li>
+      <li>Clients → + to add a client and see suggested rules.</li>
+    </ol>
+    <div class="k">Jump to</div>
+    <div class="jl"><a href="#signals">Home</a><a href="#signal-0">ADMT signal</a><a href="#draft">Draft review</a><a href="#draft-checked">Review, ticked</a><a href="#approved">Approved</a><a href="#client-atlas">Client profile</a><a href="#add-filled">Add client</a><a href="#advisories">Advisories</a><a href="#search">Search</a></div>
+    <a class="desk" href="../">Open the desktop app →</a>
+  </aside>
+  <div class="device"><div class="screen" id="screen">
+    <div class="statusbar"><span>9:41</span><span class="island"></span><span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="#1F1E1B"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#1F1E1B"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#1F1E1B"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#1F1E1B"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1F1E1B"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#1F1E1B"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#1F1E1B"/></svg></span></div>
+    <div id="app" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastUndo">Undo</button></div>
+  </div></div>
+  <aside class="panel r">
+    <div class="k" style="margin-top:0">What’s in this version</div>
+    <ul>
+      <li>Same firm, clients, signals and drafts as the desktop app.</li>
+      <li>Every action waits for an advisor: review the draft, tick the checklist, then queue it.</li>
+      <li>Client profiles show what WealthBrain knows and which rules it watches.</li>
+      <li>Add a client: paste a link, tap Read, and WealthBrain suggests the rules to watch.</li>
+      <li>Firm, people and clients are fictional. California’s ADMT date (Jan 1, 2027) is real.</li>
+    </ul>
+  </aside>
+</div>
+
+<script src="../assets/data.js"></script>
+<script>
+/* ---------- state & helpers (mirrors the desktop app) ---------- */
+const S={tab:'signals', stack:[], filter:'all', st:{}, edits:{}, checks:[false,false,false], editing:false, added:[], form:null, sugOff:{}, cq:'', q:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const allClients=()=>({...Object.fromEntries(S.added.map(c=>[c.id,c])),...CLIENTS});
+const rowsAll=()=>SIGNALS.flatMap(sg=>sg.rows.map((r,i)=>({sig:sg,r,i,key:sg.id+':'+i})));
+const rowByKey=k=>rowsAll().find(x=>x.key===k);
+const pendingRows=()=>rowsAll().filter(x=>!S.st[x.key]);
+const pipe=()=>({draft:pendingRows().length, review:1, delivery:rowsAll().filter(x=>S.st[x.key]==='queued').length});
+const sigPending=sg=>sg.rows.some((r,i)=>!S.st[sg.id+':'+i]);
+const person=(id,sm)=>{const p=PEOPLE[id];return `<span class="ini${sm?' sm':''}" style="background:${p.color}" title="${p.name}">${p.ini}</span>`;};
+const logo=(c,sz)=>`<span class="cl-ico${sz?' '+sz:''}${c.logo?' has-logo':''}" style="background:${c.color}">${c.logo?`<img src="../assets/logos/${c.logo}.svg" alt="" onerror="this.parentNode.classList.remove('has-logo');this.remove()">`:''}<b>${c.ini}</b></span>`;
+const I={
+  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>',
+  chev:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  sig:'<svg viewBox="0 0 24 24"><path d="M3 12h3.5l3-7 4 14 3-7H21"/></svg>',
+  cl:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+  adv:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
+  src:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3.2 3 3.2 14 0 17M12 3.5c-3.2 3-3.2 14 0 17"/></svg>'
+};
+const top_ = () => S.stack[S.stack.length-1] || {v:S.tab};
+
+/* ---------- screens ---------- */
+function rootBar(){ return `<div class="appbar"><div class="logo">Wealth<span>Brain</span></div><div class="sp"></div><span class="illu">Demo</span><button class="icon-btn" data-push="search" aria-label="Search">${I.search}</button>${person(ME)}</div>`; }
+function subBar(title){ return `<div class="appbar sub"><button class="back" data-back="1" aria-label="Back">${I.back}Back</button><div class="atitle">${title}</div></div>`; }
+function tabbar(){
+  const n=SIGNALS.filter(sigPending).length;
+  const t=[['signals','Signals',I.sig,n],['clients','Clients',I.cl,0],['advisories','Advisories',I.adv,0],['sources','Sources',I.src,0]];
+  return `<nav class="tabbar" aria-label="Tabs">${t.map(x=>`<button data-tab="${x[0]}" class="${S.tab===x[0]?'on':''}" ${S.tab===x[0]?'aria-current="page"':''}>${x[2]}${x[1]}${x[3]?`<span class="badge">${x[3]}</span>`:''}</button>`).join('')}</nav>`;
+}
+function homeView(){
+  const p=pipe(), w=pendingRows().length;
+  const vis=SIGNALS.map((g,i)=>[g,i]).filter(([g])=>S.filter==='all'||g.kind===S.filter);
+  return `<h1>Good morning, Priya</h1><p class="sub">Mon, Nov 30 · 3 new signals · ${w?`${w} action${w>1?'s':''} waiting for you`:'nothing waiting for you'}</p>
+   <button class="pipecard" data-tab="advisories" aria-label="Open advisories"><div><b>${p.draft}</b><span>Drafts</span></div><i>→</i><div><b>${p.review}</b><span>In review</span></div><i>→</i><div><b>${p.delivery}</b><span>To deliver</span></div></button>
+   <div class="filters" role="group" aria-label="Filter signals">${[['all','All signals'],['official','Official sources'],['client','Client news']].map(f=>`<button data-filter="${f[0]}" class="${S.filter===f[0]?'on':''}" aria-pressed="${S.filter===f[0]}">${f[1]}</button>`).join('')}</div>
+   ${vis.map(([g,i])=>`<button class="sig" data-push="signal:${i}"><span class="chip ${g.tone}">${g.tag}</span><h3>${g.title}</h3><div class="meta">${g.meta}</div>
+     <div class="foot"><span class="conf"><i class="${g.mid?'mid':''}"></i>${g.conf}</span>${sigPending(g)?`<span class="n">${g.rows.length} client${g.rows.length>1?'s':''} exposed</span>`:'<span class="handled">✓ Handled</span>'}</div></button>`).join('')}
+   <div class="watch">Watching 7 sources and 24 clients’ news · last check 6:10 AM</div>`;
+}
+function signalView(i){
+  const sg=SIGNALS[i];
+  return `<span class="chip ${sg.tone}" style="margin-top:12px">${sg.tag}</span><h2>${sg.title}</h2><div class="meta2">${sg.meta}</div>
+   ${sg.source?`<a class="srclink" href="${sg.source}" target="_blank" rel="noopener">View source ↗</a>`:''}
+   <div class="box"><b>What changed.</b> ${sg.changed}</div>
+   <div class="trustrow"><span class="conf"><i class="${sg.mid?'mid':''}"></i><b>${sg.conf}</b></span> · ${sg.trust}</div>
+   <div class="label">Clients exposed · ${sg.rows.length}</div>
+   ${!sigPending(sg)?`<div class="caught"><img src="../assets/caughtup.svg" alt="" onerror="this.remove()"><div><b>All caught up on this signal.</b>Approved advisories wait in delivery.</div></div>`:''}
+   ${sg.rows.map((r,j)=>mrow(sg,r,j)).join('')}`;
+}
+function mrow(sg,r,j){
+  const c=CLIENTS[r.c], k=sg.id+':'+j, st=S.st[k];
+  const status = st==='queued'?'<span class="status green">Queued for delivery</span>':st==='dismissed'?'<span class="status gray">Dismissed</span>':`<span class="status ${r.tone}">${r.st}</span>`;
+  const tail = st==='queued' ? `<div class="done">✓ Approved · ${r.type.toLowerCase()} queued<button class="btn" data-undo="${k}">Undo</button></div>`
+    : st==='dismissed' ? `<div class="done gray">Dismissed<button class="btn" data-undo="${k}">Undo</button></div>`
+    : `<div class="mprop"><small>Proposed action · ${r.due}${S.edits[k]?' · edited':''}</small><b>${r.act}</b><div class="btns"><button class="btn primary wide" data-push="draft:${k}">Review &amp; approve</button><button class="btn ghost" data-dismiss="${k}">Dismiss</button></div></div>`;
+  return `<div class="mrow"><div class="mtop">${logo(c)}<div style="flex:1;min-width:0"><button class="nm" data-push="client:${r.c}">${c.name}</button><small>${c.ind} · ${c.mk.join(', ')}</small></div>${person(c.owner,'sm')}</div>
+    ${status}<p class="why"><b>Why exposed:</b> ${r.why}</p>${tail}</div>`;
+}
+function draftData(k){
+  if(k.startsWith('static:')){ const a=STATIC_ADV.find(x=>'static:'+x.id===k); return {ro:true,c:a.c,type:a.type,title:a.title,subject:a.subject,body:a.body,sources:a.sources,st:a.st,tone:a.tone}; }
+  const x=rowByKey(k); return {ro:false,c:x.r.c,type:x.r.type,title:x.r.act,subject:x.r.subject,body:S.edits[k]||x.r.body,sources:x.r.sources,due:x.r.due,sig:x.sig};
+}
+function draftView(k){
+  const a=draftData(k), c=allClients()[a.c], st=S.st[k];
+  const chip = a.ro ? `<span class="status ${a.tone}">${a.st}</span>` : st==='queued' ? '<span class="status green">Queued for delivery</span>' : `<span class="status yel">Draft · ${a.type}</span>`;
+  return `<div style="margin-top:12px">${chip}${!a.ro&&S.edits[k]?' <span class="status lav">Edited by you</span>':''}</div>
+   <h2>${a.title}</h2>
+   <div class="metarow"><span>Client <b>${c.name}</b></span><span>To <b>${c.contact}</b></span>${a.due?`<span><b>${a.due}</b></span>`:''}</div>
+   <div class="letter" id="letter" ${S.editing?'contenteditable="true" aria-label="Edit draft"':''}><div class="subj">${a.subject}</div>${a.body}</div>
+   <div class="srcs">${a.sources.map((s,i)=>`<div><b>[${i+1}]</b> ${s}</div>`).join('')}</div>
+   ${!a.ro && st!=='queued' ? `<div class="label">Advisor checklist</div><div class="checks">${['Facts match the cited sources','Client context is current','Advice and tone approved'].map((t,i)=>`<label><input type="checkbox" data-check="${i}" ${S.checks[i]?'checked':''}> ${t}</label>`).join('')}</div>` : ''}`;
+}
+function draftFooter(k){
+  const a=draftData(k), st=S.st[k];
+  if(a.ro) return '';
+  if(st==='queued') return `<div class="footer"><button class="btn wide" data-undo="${k}">Undo approval</button></div>`;
+  const ok=S.checks.every(Boolean)&&!S.editing;
+  return `<div class="footer"><span class="hint">${S.editing?'Editing the draft':ok?'Ready to queue':'Tick all three to approve'}</span><button class="btn" data-editdraft="${k}">${S.editing?'Save':'Edit'}</button><button class="btn primary wide" data-queue="${k}" ${ok?'':'disabled'}>Approve &amp; queue</button></div>`;
+}
+function clientsView(){
+  const q=S.cq.trim().toLowerCase();
+  const all=Object.entries(allClients()).filter(([,c])=>!q||(c.name+' '+c.ind).toLowerCase().includes(q));
+  const openFor=id=>rowsAll().filter(x=>x.r.c===id&&!S.st[x.key]).length;
+  return `<h1>Clients</h1><p class="sub">${24+S.added.length} clients · ${Object.keys(allClients()).length} shown</p>
+   <label class="field">${I.search}<input id="cq" type="text" value="${esc(S.cq)}" placeholder="Filter clients" autocomplete="off"></label>
+   <div class="listcard" style="margin-top:12px">${all.map(([id,c])=>`<button class="lrow" data-push="client:${id}">${logo(c)}<div class="tx"><b>${esc(c.name)}${c.isNew?' <span class="status lav">New</span>':''}</b><small>${esc(c.ind)} · ${c.regs.map(r=>r[0]).join(', ')}</small></div>${openFor(id)?`<span class="cnt">${openFor(id)}</span>`:''}${I.chev.replace('<svg','<svg class="chev"')}</button>`).join('')||'<div class="empty" style="margin:12px 0">No clients match.</div>'}</div>`;
+}
+function clientView(id){
+  const c=allClients()[id], acts=rowsAll().filter(x=>x.r.c===id), sigs=SIGNALS.filter(sg=>sg.rows.some(r=>r.c===id));
+  return `<div style="display:flex;gap:14px;align-items:center;margin-top:12px">${logo(c,'xl')}<div><h2 style="margin:0">${esc(c.name)}</h2><div class="meta2">${esc(c.ind)} · Owner ${PEOPLE[c.owner].name}</div></div></div>
+   <div class="label">What WealthBrain knows</div>
+   <dl class="kv"><dt>Product</dt><dd>${esc(c.product)}</dd><dt>Contact</dt><dd>${esc(c.contact)}</dd><dt>Markets</dt><dd>${c.mk.map(m=>`<span class="mk">${m}</span>`).join('')}</dd>
+   <dt>Data and AI</dt><dd><ul class="bul">${c.uses.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></dd><dt>Documents</dt><dd>${c.docs.map(d=>`<span class="doc">${esc(d)}</span>`).join('')}<div class="meta2" style="font-size:12px">Last read ${c.read}</div></dd></dl>
+   <div class="label">Rules watched</div>${c.regs.map(g=>`<div class="reg"><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join('')}
+   <div class="label">Actions</div>${acts.length?`<div class="listcard">${acts.map(x=>`<button class="lrow" data-push="draft:${x.key}"><div class="tx"><b>${x.r.act}</b><small>${x.r.due} · ${S.st[x.key]==='queued'?'Queued for delivery':S.st[x.key]==='dismissed'?'Dismissed':x.r.st}</small></div>${I.chev.replace('<svg','<svg class="chev"')}</button>`).join('')}</div>`:'<div class="empty">No open actions yet.</div>'}
+   <div class="label">Recent signals</div>${sigs.length?`<div class="listcard">${sigs.map(sg=>`<button class="lrow" data-push="signal:${SIGNALS.indexOf(sg)}"><div class="tx"><b>${sg.title}</b><small>${sg.tag} · ${sg.meta}</small></div>${I.chev.replace('<svg','<svg class="chev"')}</button>`).join('')}</div>`:'<div class="empty">Watching from today.</div>'}`;
+}
+function advisoriesView(){
+  const p=pipe();
+  const rows=rowsAll().filter(x=>S.st[x.key]!=='dismissed').map(x=>({k:x.key,t:x.r.act,c:x.r.c,st:S.st[x.key]==='queued'?'Queued for delivery':'Waiting for approval',tone:S.st[x.key]==='queued'?'green':'yel'}));
+  const all=[...rows,...STATIC_ADV.map(a=>({k:'static:'+a.id,t:a.title,c:a.c,st:a.st,tone:a.tone}))];
+  return `<h1>Advisories</h1><p class="sub">Every draft on its way to a client</p>
+   <div class="stats"><div class="stat"><b>${p.draft}</b><span>Drafts</span></div><div class="stat"><b>${p.review}</b><span>In review</span></div><div class="stat"><b>${p.delivery}</b><span>To deliver</span></div></div>
+   <div class="listcard" style="margin-top:12px">${all.map(a=>`<button class="lrow" data-push="draft:${a.k}">${logo(CLIENTS[a.c],'sm')}<div class="tx"><b>${a.t}</b><small>${CLIENTS[a.c].name}</small><span class="status ${a.tone}" style="margin-top:5px">${a.st}</span></div>${I.chev.replace('<svg','<svg class="chev"')}</button>`).join('')}</div>`;
+}
+function sourcesView(){
+  return `<h1>Sources</h1><p class="sub">Every signal links back to one of these</p>
+   <div class="listcard" style="margin-top:14px">${SOURCES.map(s=>`<div class="lrow"><div class="tx"><b>${s[0]}</b><small>${s[1]}</small><span class="status ${s[2]==='Official source'?'lav':'blue'}" style="margin-top:5px">${s[2]}</span></div><small style="flex:none">${s[3]}</small></div>`).join('')}</div>`;
+}
+function searchView(){
+  const q=S.q.trim().toLowerCase();
+  const cl=q?Object.entries(allClients()).filter(([,c])=>(c.name+' '+c.ind+' '+c.regs.map(r=>r[0]).join(' ')).toLowerCase().includes(q)):[];
+  const sg=q?SIGNALS.map((s,i)=>[s,i]).filter(([s])=>(s.title+' '+s.meta+' '+s.tag).toLowerCase().includes(q)):[];
+  return `<label class="field" style="margin-top:12px">${I.search}<input id="q" type="text" value="${esc(S.q)}" placeholder="Clients, rules or signals" autocomplete="off"></label>
+   <div id="sres">${q?(sg.length||cl.length?`<div class="listcard" style="margin-top:12px">${sg.map(([s,i])=>`<button class="lrow" data-push="signal:${i}"><span class="chip ${s.tone}">${s.tag}</span><div class="tx"><b>${s.title}</b></div></button>`).join('')}${cl.map(([id,c])=>`<button class="lrow" data-push="client:${id}">${logo(c,'sm')}<div class="tx"><b>${esc(c.name)}</b><small>${esc(c.ind)}</small></div></button>`).join('')}</div>`:`<div class="empty" style="margin-top:12px">No matches for “${esc(S.q)}”.</div>`):'<div class="watch">Try “ADMT”, “Atlas” or “GDPR”.</div>'}</div>`;
+}
+const USES=[['auto','Makes automated decisions about people','Automated decisions about people'],['pricing','Personalized pricing or targeted ads','Personalized pricing or targeted ads'],['sensitive','Sensitive data (health, biometrics, children)','Sensitive data (health, biometrics or children)'],['sells','Sells AI features to its customers','Sells AI features to customers']];
+const MARKETS=['CA','CO','NY','TX','WA','EU'];
+const READS={'HR technology':['auto'],'Staffing & recruiting':['auto','sensitive'],'E-commerce':['pricing'],'B2B SaaS':['sells'],'Digital health':['sensitive'],'Fintech':['auto'],'Edtech':['sensitive']};
+const READ_TEXT={auto:'Uses software to screen, score or rank people',pricing:'Personalizes prices or ads using customer profiles',sensitive:'Collects sensitive data (health, biometrics or children)',sells:'Offers AI features to its own customers'};
+function suggestions(f){
+  const m=x=>f.mk.includes(x), u=x=>f.uses.includes(x), out=[];
+  if(m('CA')) out.push(['CCPA/CPRA','Handles personal information of California residents']);
+  if(m('CA')&&u('auto')) out.push(['CCPA ADMT','Automated decisions about Californians; rules apply from Jan 1, 2027']);
+  if(m('CA')&&(u('pricing')||u('sensitive'))) out.push(['CCPA risk assessment','Profiling or sensitive data may require a documented risk assessment']);
+  if(m('CO')&&u('auto')) out.push(['Colorado AI Act','High-risk AI used for consequential decisions in Colorado']);
+  if(m('NY')&&u('auto')&&/hr|staff|recruit/i.test(f.ind)) out.push(['NYC Local Law 144','Automated employment decision tools used for NYC candidates']);
+  if(m('WA')&&u('sensitive')) out.push(['WA My Health My Data','Consumer health data of Washington residents']);
+  if(u('sensitive')&&/edtech/i.test(f.ind)) out.push(['COPPA','Online services used by children under 13']);
+  if(m('EU')) out.push(['GDPR','Processes personal data of people in the EU']);
+  if(m('EU')&&(u('auto')||u('sells'))) out.push(['EU AI Act','AI used in hiring or sold into the EU market may be high-risk']);
+  return out;
+}
+function addView(){
+  const f=S.form, sug=suggestions(f);
+  return `<p class="sub" style="margin-top:12px">Tell WealthBrain about the client. It reads their documents and suggests the rules to watch.</p>
+   <label class="f"><span>Client name</span><input type="text" id="fName" value="${esc(f.name)}" placeholder="e.g. Nova Staffing Group"></label>
+   <label class="f"><span>Industry</span><select id="fInd">${['','HR technology','Staffing & recruiting','E-commerce','B2B SaaS','Digital health','Fintech','Edtech'].map(o=>`<option ${o===f.ind?'selected':''} value="${o}">${o||'Choose an industry'}</option>`).join('')}</select></label>
+   <label class="f"><span>Owner</span><select id="fOwner">${Object.keys(PEOPLE).map(k=>`<option value="${k}" ${k===f.owner?'selected':''}>${PEOPLE[k].name}</option>`).join('')}</select></label>
+   <div class="f"><span>Client documents</span><div class="docrow"><input type="text" id="fUrl" value="${esc(f.url)}" placeholder="Privacy notice or website link"><button class="btn" type="button" data-readdocs="1" ${f.url.trim()&&f.ind?'':'disabled'}>Read</button></div>
+     ${f.read?`<div class="found"><b>Read 4 pages and found:</b><ul>${(READS[f.ind]||[]).map(u=>`<li>${READ_TEXT[u]}</li>`).join('')||'<li>No automated decisions or sensitive data mentioned</li>'}</ul></div>`:''}</div>
+   <div class="f"><span>Markets</span><div class="toggles">${MARKETS.map(x=>`<button type="button" data-mk="${x}" class="${f.mk.includes(x)?'on':''}" aria-pressed="${f.mk.includes(x)}">${x}</button>`).join('')}</div></div>
+   <div class="f"><span>Data and AI use</span>${USES.map(u=>`<label class="cb"><input type="checkbox" data-use="${u[0]}" ${f.uses.includes(u[0])?'checked':''}> ${u[1]}</label>`).join('')}</div>
+   <div class="label"><span class="chip lav">WealthBrain suggests</span></div>
+   ${sug.length?sug.map(s=>`<button type="button" class="sg ${S.sugOff[s[0]]?'off':''}" data-sug="${esc(s[0])}" aria-pressed="${!S.sugOff[s[0]]}"><span class="tick">✓</span><span><b>${s[0]}</b><span>${s[1]}</span></span></button>`).join(''):'<div class="empty">Pick markets and data use to see which rules apply.</div>'}`;
+}
+function addFooter(){ const f=S.form, on=suggestions(f).filter(s=>!S.sugOff[s[0]]).length; return `<div class="footer"><button class="btn primary wide" data-saveclient="1" ${f.name.trim()&&on?'':'disabled'}>Save client</button></div>`; }
+
+/* ---------- render ---------- */
+function render(){
+  const t=top_(); const [v,arg]=t.v.split(/:(.+)/);
+  let bar, body, foot='', tabs=true, fab='';
+  const titles={signal:'Signal', draft:'Review draft', client:'Client', add:'Add client', search:'Search'};
+  if(S.stack.length){ bar=subBar(titles[v]||''); } else { bar=rootBar(); }
+  switch(v){
+    case 'signals': body=homeView(); break;
+    case 'clients': body=clientsView(); fab='<button class="fab" data-push="add" aria-label="Add client">+</button>'; break;
+    case 'advisories': body=advisoriesView(); break;
+    case 'sources': body=sourcesView(); break;
+    case 'signal': body=signalView(+arg); break;
+    case 'draft': body=draftView(arg); foot=draftFooter(arg); tabs=!foot; break;
+    case 'client': body=clientView(arg); break;
+    case 'add': body=addView(); foot=addFooter(); tabs=false; break;
+    case 'search': body=searchView(); break;
+  }
+  const keep = document.querySelector('.body'); const sc = keep && keep.dataset.view===t.v ? keep.scrollTop : 0;
+  $('app').innerHTML = bar + `<div class="body${foot?' withfoot':''}" data-view="${t.v}">${body}</div>` + foot + fab + (tabs?tabbar():'');
+  const nb=document.querySelector('.body'); if(nb) nb.scrollTop=sc;
+  $('toast').classList.toggle('high', !tabs);
+}
+function push(v){
+  if(v==='add') S.form={name:'',ind:'',owner:ME,url:'',read:false,mk:[],uses:[]}, S.sugOff={};
+  if(v.startsWith('draft:')) S.checks=[false,false,false], S.editing=false;
+  S.stack.push({v}); render();
+  if(v==='search') setTimeout(()=>{const q=$('q'); if(q) q.focus();},30);
+}
+function back(){ S.stack.pop(); S.editing=false; render(); }
+function tab(t){ S.tab=t; S.stack=[]; render(); }
+
+let toastTimer, undoFn=null;
+function toast(text, undo){ $('toastText').textContent=text; undoFn=undo||null; $('toastUndo').style.display=undo?'':'none'; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4500); }
+$('toastUndo').onclick=()=>{ if(undoFn) undoFn(); $('toast').classList.remove('show'); };
+
+/* ---------- events ---------- */
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-push],[data-back],[data-tab],[data-filter],[data-dismiss],[data-undo],[data-queue],[data-editdraft],[data-mk],[data-sug],[data-readdocs],[data-saveclient]');
+  if(!t) return; const d=t.dataset;
+  if(d.push){ push(d.push); return; }
+  if(d.back){ back(); return; }
+  if(d.tab){ tab(d.tab); return; }
+  if(d.filter){ S.filter=d.filter; render(); return; }
+  if(d.dismiss){ const x=rowByKey(d.dismiss); S.st[d.dismiss]='dismissed'; render(); toast(`Dismissed for ${CLIENTS[x.r.c].name}.`, ()=>{ delete S.st[d.dismiss]; render(); }); return; }
+  if(d.undo){ delete S.st[d.undo]; S.checks=[false,false,false]; render(); return; }
+  if(d.queue){ const k=d.queue; if(!S.checks.every(Boolean)||S.editing) return; const x=rowByKey(k); S.st[k]='queued'; back();
+    toast(`${x.r.type} queued for ${CLIENTS[x.r.c].name}.`, ()=>{ delete S.st[k]; render(); }); return; }
+  if(d.editdraft){ const k=d.editdraft;
+    if(S.editing){ const el=$('letter'); if(el){ const tmp=el.cloneNode(true); tmp.querySelector('.subj').remove(); S.edits[k]=tmp.innerHTML; } S.editing=false; render(); toast('Edits saved to the draft.'); }
+    else { S.editing=true; render(); const el=$('letter'); if(el){ el.focus(); el.scrollIntoView({block:'center'}); } }
+    return; }
+  if(d.mk){ const f=S.form; f.mk=f.mk.includes(d.mk)?f.mk.filter(x=>x!==d.mk):[...f.mk,d.mk]; render(); return; }
+  if(d.sug){ S.sugOff[d.sug]=!S.sugOff[d.sug]; render(); return; }
+  if(d.readdocs){ const f=S.form; f.read=true; f.uses=[...new Set([...f.uses,...(READS[f.ind]||[])])]; render(); return; }
+  if(d.saveclient){ const f=S.form, sug=suggestions(f).filter(s=>!S.sugOff[s[0]]); if(!f.name.trim()||!sug.length) return;
+    const id='new'+Date.now(), name=f.name.trim(), ini=name.split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+    S.added.unshift({id,isNew:true,name,ind:f.ind||'Not set',mk:f.mk,owner:f.owner,contact:'Not added yet',color:'var(--lav)',ini,product:'Added today. WealthBrain will fill this in from the client’s documents.',uses:f.uses.map(u=>USES.find(x=>x[0]===u)[2]),docs:f.url.trim()?[f.url.trim()]:['No documents yet'],read:f.read?'today':'not yet',last:'—',regs:sug});
+    S.stack=[]; S.tab='clients'; render(); toast(`${name} added · watching ${sug.length} rule${sug.length>1?'s':''}.`, ()=>{ S.added=S.added.filter(c=>c.id!==id); render(); }); return; }
+});
+document.addEventListener('change', e=>{
+  const t=e.target;
+  if(t.dataset.check!==undefined){ S.checks[+t.dataset.check]=t.checked; const f=document.querySelector('.footer'); if(f) f.outerHTML=draftFooter(top_().v.split(/:(.+)/)[1]); }
+  if(t.dataset.use){ const f=S.form; f.uses=t.checked?[...f.uses,t.dataset.use]:f.uses.filter(x=>x!==t.dataset.use); render(); }
+  if(t.id==='fInd'){ S.form.ind=t.value; S.form.read=false; render(); }
+  if(t.id==='fOwner'){ S.form.owner=t.value; }
+});
+document.addEventListener('input', e=>{
+  const t=e.target;
+  if(t.id==='cq'){ S.cq=t.value; const pos=t.selectionStart; render(); const n=$('cq'); n.focus(); n.setSelectionRange(pos,pos); }
+  if(t.id==='q'){ S.q=t.value; const pos=t.selectionStart; render(); const n=$('q'); n.focus(); n.setSelectionRange(pos,pos); }
+  if(t.id==='fName'||t.id==='fUrl'){ if(t.id==='fName') S.form.name=t.value; else S.form.url=t.value;
+    const save=document.querySelector('[data-saveclient]'); if(save) save.disabled=!(S.form.name.trim()&&suggestions(S.form).filter(s=>!S.sugOff[s[0]]).length);
+    const rd=document.querySelector('[data-readdocs]'); if(rd) rd.disabled=!(S.form.url.trim()&&S.form.ind); }
+});
+
+/* ---------- deep links ---------- */
+function applyHash(){
+  const h=(location.hash||'#signals').slice(1);
+  Object.assign(S,{tab:'signals',stack:[],filter:'all',st:{},edits:{},checks:[false,false,false],editing:false,cq:'',q:''});
+  switch(h){
+    case 'signal-0': S.stack=[{v:'signal:0'}]; break;
+    case 'draft': S.stack=[{v:'signal:0'},{v:'draft:admt:0'}]; break;
+    case 'draft-checked': S.stack=[{v:'signal:0'},{v:'draft:admt:0'}]; S.checks=[true,true,true]; break;
+    case 'approved': S.st['admt:0']='queued'; S.stack=[{v:'signal:0'}]; break;
+    case 'client-atlas': S.tab='clients'; S.stack=[{v:'client:atlas'}]; break;
+    case 'add-filled': S.tab='clients'; S.form={name:'Nova Staffing Group',ind:'Staffing & recruiting',owner:'marcus',url:'novastaffing.example/privacy',read:true,mk:['CA','NY','EU'],uses:['auto','sensitive']}; S.sugOff={}; S.stack=[{v:'add'}]; break;
+    case 'search': S.q='ADMT'; S.stack=[{v:'search'}]; break;
+    case 'clients': case 'advisories': case 'sources': S.tab=h; break;
+  }
+  render();
+}
+window.addEventListener('hashchange', applyHash);
+applyHash();
+</script>
+</body>
+</html>

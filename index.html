@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WealthBrain · Regulatory intelligence for advisory firms</title>
+<meta name="description" content="WealthBrain maps every regulatory change to your clients and turns it into an advisor-approved action. Clickable prototype with fictional data.">
+<meta property="og:title" content="WealthBrain · Regulatory intelligence for advisory firms">
+<meta property="og:description" content="One regulatory signal becomes an advisor-reviewed action. Clickable prototype, fictional data.">
+<meta property="og:image" content="https://qazybekb.github.io/wealthbrain-demo/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F1E1B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23BDB4F3'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF8; --panel:#FFFFFF; --side:#F0EFEA; --ink:#1F1E1B; --body:#3B3A36; --muted:#6B6A64; --faint:#9A9992; --line:#E3E2DB; --line2:#F0EFEA;
+  --lav:#BDB4F3; --lav-soft:#F3F1FD; --lav-ink:#43389A;
+  --yel:#F5E9A0; --yel-soft:#FBF6D6; --yel-ink:#5E5000;
+  --blue:#ABC4ED; --blue-soft:#EDF3FC; --blue-ink:#1F3F73;
+  --green:#B7DCC4; --green-soft:#EAF5EE; --green-ink:#1D5434;
+  --focus:#7C6FD6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.45;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.narrow{display:none;background:var(--yel);color:var(--ink);font-size:13px;padding:8px 16px;text-align:center}
+.narrow a{font-weight:700}
+@media (max-width:1100px){.narrow{display:block}}
+
+.app{display:grid;grid-template-columns:236px 1fr;height:100vh;min-width:1180px}
+/* sidebar */
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 14px}
+.logo{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:25px;letter-spacing:-.3px;padding:0 10px 4px}
+.logo span{color:var(--lav)}
+.tagline{font-size:12px;color:var(--muted);padding:0 10px 20px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:9px;text-align:left;font-size:14px;color:var(--body)}
+.nav button:hover{background:#E8E7E0}
+.nav button.on{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:600;color:var(--ink)}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7}
+.nav .count{margin-left:auto;font-size:12px;font-weight:600;background:var(--lav);color:var(--ink);border-radius:10px;padding:1px 8px}
+.nav .count.plain{background:none;color:var(--faint);font-weight:500}
+.side-team{margin-top:auto;padding:12px 10px;border-top:1px solid var(--line)}
+.side-team .label{margin:0 0 8px}
+.mate{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--body);padding:3px 0}
+.side-foot{padding:12px 10px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.side-foot b{display:block;color:var(--ink);font-size:13px}
+
+.ini{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:10.5px;font-weight:700;color:var(--ink);flex:none}
+.ini.lg{width:32px;height:32px;font-size:12.5px}
+
+/* main */
+.main{display:flex;flex-direction:column;min-width:0;height:100vh}
+.top{height:58px;flex:none;display:flex;align-items:center;gap:14px;padding:0 28px;border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:5}
+.searchwrap{position:relative;flex:0 1 440px}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:0 11px;color:var(--faint)}
+.search:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px rgba(124,111,214,.15)}
+.search svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
+.search input{border:0;outline:0;background:none;font:inherit;font-size:13.5px;padding:8px 0;width:100%;color:var(--ink)}
+.search kbd{font:inherit;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--faint)}
+.results{position:absolute;top:44px;left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.12);padding:6px;display:none}
+.results.show{display:block}
+.results button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px;font-size:13.5px}
+.results button:hover,.results button.hi{background:#F4F3EF}
+.results small{margin-left:auto;color:var(--muted);font-size:12px}
+.results .none{padding:10px;color:var(--muted);font-size:13px}
+.tag-illu{font-size:11.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;background:var(--yel);color:var(--yel-ink);border-radius:6px;padding:3px 8px}
+.top .sp{flex:1}
+.who{font-size:13px;line-height:1.25;text-align:right}
+.who small{display:block;color:var(--muted);font-size:12px}
+.content{flex:1;overflow:auto;padding:22px 32px 32px}
+
+h1{font-size:24px;letter-spacing:-.3px;margin:0}
+.sub{color:var(--muted);margin-top:4px;font-size:13.5px}
+.head{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
+.head .sp{flex:1}
+.seg{display:flex;gap:4px;background:#EFEEE8;border-radius:9px;padding:3px}
+.seg button{border:0;background:none;font-size:12.5px;padding:5px 11px;border-radius:7px;color:var(--muted)}
+.seg button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+.grid{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.label{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+
+/* chips & status */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.chip.lav{background:var(--lav)} .chip.yel{background:var(--yel)} .chip.blue{background:var(--blue)} .chip.green{background:var(--green)}
+.status{font-size:12.5px;font-weight:600;border-radius:20px;padding:4px 11px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%}
+.status.yel{background:var(--yel-soft);color:var(--yel-ink)} .status.yel::before{background:#E2CC4A}
+.status.lav{background:var(--lav-soft);color:var(--lav-ink)} .status.lav::before{background:#9D90EC}
+.status.blue{background:var(--blue-soft);color:var(--blue-ink)} .status.blue::before{background:#7EA3E0}
+.status.green{background:var(--green-soft);color:var(--green-ink)} .status.green::before{background:#6DB58A}
+.status.gray{background:#EFEEE8;color:var(--muted)} .status.gray::before{background:#B9B8B0}
+
+/* client logo tile */
+.cl-ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;overflow:hidden;position:relative}
+.cl-ico.has-logo{background:#fff!important;border:1px solid var(--line)}
+.cl-ico img{width:100%;height:100%;object-fit:contain;padding:3px}
+.cl-ico.has-logo b{display:none}
+.cl-ico.xl{width:48px;height:48px;border-radius:12px;font-size:16px}
+
+/* signal list */
+.sig{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;transition:border-color .15s, box-shadow .15s}
+.sig:hover{border-color:#CFCEC6;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.sig.on{border:2px solid var(--lav);padding:12px 14px;background:#FDFCFF}
+.sig h3{font-size:15px;line-height:1.3;margin:9px 0 5px}
+.sig .meta{font-size:12.5px;color:var(--muted)}
+.sig .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px}
+.sig .handled{color:var(--green-ink);font-weight:600}
+.conf{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.conf i{width:8px;height:8px;border-radius:50%;background:#6DB58A}
+.conf i.mid{background:#E2CC4A}
+.sig .n{font-weight:600}
+.watch{font-size:12.5px;color:var(--muted);padding:6px 2px}
+
+/* detail */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.detail{padding:16px 20px}
+.detail h2{font-size:20px;letter-spacing:-.2px;line-height:1.25;margin:8px 0 4px}
+.detail .meta{font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.detail .meta a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--lav)}
+.changed{margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.changed p{margin:0;font-size:13.5px;color:var(--body);max-width:720px}
+.trust{font-size:12.5px;color:var(--muted);background:#F7F6F2;border-radius:10px;padding:9px 12px;white-space:nowrap}
+.trust b{color:var(--ink)}
+
+.queue{margin-top:14px;padding:13px 16px 12px}
+.qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.qhead .label{margin:0}
+.qhead small{color:var(--muted);font-size:12.5px}
+.row{border:1px solid var(--line);border-radius:12px;padding:10px 13px 11px;margin-bottom:8px;background:var(--panel)}
+.rtop{display:flex;align-items:center;gap:11px}
+.rname{font-weight:700;font-size:14.5px;border:0;background:none;padding:0;text-align:left}
+.rname:hover{text-decoration:underline;text-decoration-color:var(--lav);text-underline-offset:3px}
+.rsub{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.rtop .owner{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.why{font-size:13px;color:var(--body);margin:5px 0 0 43px}
+.why b{font-weight:600;color:var(--muted)}
+.prop{margin:7px 0 0 43px;background:var(--lav-soft);border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:12px}
+.prop .spark{width:26px;height:26px;border-radius:8px;background:var(--lav);display:grid;place-items:center;flex:none}
+.prop .spark svg{width:15px;height:15px;fill:var(--ink)}
+.ptext{flex:1;min-width:0}
+.ptext small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--lav-ink)}
+.ptext span{font-size:13.5px;font-weight:600}
+.ptext em{font-style:normal;color:var(--muted);font-weight:400;font-size:12.5px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;transition:background .12s,border-color .12s}
+.btn:hover{border-color:#C9C8C0;background:#FBFBF9}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);background:#F2F1EC}
+.btn.lg{padding:9px 16px}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.done{margin:7px 0 0 43px;font-size:13px;color:var(--green-ink);background:var(--green-soft);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.done.gray{color:var(--muted);background:#F4F3EF}
+.done .btn:first-of-type{margin-left:auto}
+.pipe{display:flex;align-items:center;gap:10px;background:var(--green);border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-top:4px;border:0;width:100%;text-align:left}
+.pipe:hover{filter:brightness(.98)}
+.pipe .arrow{opacity:.55}
+.pipe .ct{background:rgba(255,255,255,.65);border-radius:10px;padding:0 7px;margin-left:4px;font-size:12px}
+.pipe .note{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;font-size:12.5px;color:#2F4A3A}
+.caught{display:flex;align-items:center;gap:16px;background:var(--green-soft);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.caught img{width:72px;height:72px;object-fit:contain;flex:none}
+.caught b{display:block;font-size:14px}
+.caught span{font-size:13px;color:var(--body)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(31,30,27,.28);display:none;z-index:20}
+.scrim.show{display:block}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:620px;max-width:100vw;background:var(--panel);box-shadow:-12px 0 40px rgba(0,0,0,.12);z-index:21;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;visibility:hidden}
+.drawer.show{transform:none;visibility:visible}
+.dhead{padding:20px 24px 14px;border-bottom:1px solid var(--line)}
+.dhead .x{float:right;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);padding:2px 6px}
+.dhead h3{margin:8px 0 2px;font-size:19px;outline:none}
+.dhead p{margin:0;color:var(--muted);font-size:13px}
+.dbody{flex:1;overflow:auto;padding:18px 24px}
+.meta-line{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.meta-line b{color:var(--ink);font-weight:600}
+.letter{border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:13.5px;color:#2B2A27;background:#FFFEFB}
+.letter[contenteditable=true]{outline:2px solid var(--lav);background:#fff}
+.letter .subj{font-weight:700;font-size:14px;margin-bottom:10px}
+.letter p{margin:0 0 9px}
+.letter ol{margin:0 0 9px;padding-left:20px}
+.letter li{margin-bottom:4px}
+.letter sup{color:var(--lav-ink);font-weight:700;line-height:0}
+.edited{display:inline-block;margin-left:8px}
+.srcs{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.srcs div{margin-bottom:4px}
+.srcs b{color:var(--ink)}
+.checks{margin-top:16px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13.5px;cursor:pointer}
+.checks input{width:17px;height:17px;margin-top:1px;accent-color:#1F1E1B}
+.dfoot{padding:14px 24px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.dfoot .hint{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.sec{margin-bottom:18px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.bul{margin:0;padding-left:18px;font-size:13.5px} .bul li{margin-bottom:3px}
+.reg{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px}
+.reg b{display:block;font-size:13.5px} .reg span{font-size:12.5px;color:var(--muted)}
+.mini{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;width:100%;background:#fff;text-align:left}
+.mini:hover{border-color:#C9C8C0}
+.mini b{font-size:13.5px} .mini small{display:block;color:var(--muted);font-size:12px} .mini .status{margin-left:auto}
+.doc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:1px solid var(--line);border-radius:7px;padding:3px 9px;margin:0 6px 6px 0;background:#fff}
+.doc svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:1.8}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;font-size:13.5px;display:flex;gap:16px;align-items:center;z-index:40;transition:all .2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:none;color:var(--lav);font-weight:700}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 14px;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover{background:#FBFBF8}
+tr:last-child td{border-bottom:0}
+.cname{display:flex;align-items:center;gap:10px;font-weight:600}
+.mk{display:inline-block;font-size:11.5px;font-weight:600;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-right:4px;color:var(--body)}
+.rg{display:inline-block;font-size:12px;background:var(--lav-soft);color:var(--lav-ink);border-radius:5px;padding:2px 7px;margin:2px 4px 2px 0;font-weight:600}
+.muted{color:var(--muted)}
+.new-row td{background:#FDFCF3}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:30;background:rgba(31,30,27,.28)}
+.modal.show{display:grid}
+.mbox{width:940px;max-width:calc(100vw - 40px);max-height:calc(100vh - 60px);overflow:auto;background:var(--panel);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 360px}
+.mform{padding:22px 24px}
+.mform h3{margin:0 0 2px;font-size:19px}
+.mform > p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.f{display:block;margin-bottom:15px}
+.f > span{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.f input[type=text],.f select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;background:#fff}
+.f input[type=text]:focus,.f select:focus{border-color:var(--focus);outline:0;box-shadow:0 0 0 3px rgba(124,111,214,.15)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.docrow{display:flex;gap:8px}
+.docrow input{flex:1}
+.found{margin-top:8px;background:var(--lav-soft);border-radius:9px;padding:9px 11px;font-size:12.5px;color:var(--lav-ink)}
+.found ul{margin:4px 0 0;padding-left:18px;color:var(--body)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px}
+.toggles button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+.toggles button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cb{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:4px 0;cursor:pointer}
+.cb input{width:16px;height:16px;margin-top:2px;accent-color:#1F1E1B}
+.msug{background:#F7F6F2;padding:22px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.msug h4{margin:0 0 3px;font-size:14.5px}
+.msug > p{margin:6px 0 12px;font-size:12.5px;color:var(--muted)}
+.sg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;width:100%;text-align:left}
+.sg.off{opacity:.45}
+.sg .tick{width:18px;height:18px;border-radius:5px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;flex:none;margin-top:1px}
+.sg.off .tick{background:#fff;border:1.5px solid #C9C8C0;color:transparent}
+.sg b{display:block;font-size:13.5px}
+.sg span{font-size:12.5px;color:var(--muted)}
+.empty{font-size:13px;color:var(--faint);border:1px dashed #D6D5CD;border-radius:10px;padding:16px;text-align:center}
+.mfoot{display:flex;gap:10px;margin-top:auto;padding-top:14px}
+
+/* lists */
+.list .item{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line2);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.list button.item:hover{background:#FBFBF8}
+.list .item:last-child{border-bottom:0}
+.list .item b{display:block;font-size:14px}
+.list .item small{color:var(--muted);font-size:12.5px}
+.list .item .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.stat b{font-size:22px;display:block;letter-spacing:-.3px}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* demo guide */
+.guide-btn{position:fixed;right:18px;bottom:18px;z-index:50;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:7px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.guide{position:fixed;right:18px;bottom:60px;z-index:50;width:320px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.14);padding:16px;display:none;font-size:13px}
+.guide.show{display:block}
+.guide h5{margin:0 0 4px;font-size:14px}
+.guide p{margin:0 0 10px;color:var(--muted);font-size:12.5px}
+.guide .jl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.guide .jl a{font-size:12.5px;border:1px solid var(--line);border-radius:7px;padding:4px 9px;text-decoration:none;font-weight:600}
+.guide .jl a:hover{background:#F4F3EF}
+.guide ol{margin:0 0 10px;padding-left:18px;color:var(--body)}
+.guide ol li{margin-bottom:4px}
+.clean .guide-btn,.clean .guide{display:none!important}
+</style>
+</head>
+<body>
+<div class="narrow">This is the desktop app. <a href="mobile/">Open the phone version →</a></div>
+<script>if(window.innerWidth<700 && !/[?&]desktop/.test(location.search)) location.replace("mobile/"+location.hash);</script>
+<div id="root"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside>
+<div class="modal" id="modal"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastUndo">Undo</button></div>
+<button class="guide-btn" id="guideBtn" aria-expanded="false">Demo guide</button>
+<div class="guide" id="guide"></div>
+
+<script src="assets/data.js"></script>
+<script>
+/* ======================= State ======================= */
+const S = {route:'signals', sel:0, filter:'all', st:{}, edits:{}, checks:[false,false,false], editing:false,
+  drawer:null, added:[], form:null, sugOff:{}, lastFocus:null};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const allClients = () => ({...Object.fromEntries(S.added.map(c=>[c.id,c])), ...CLIENTS});
+const rowsAll = () => SIGNALS.flatMap(sg => sg.rows.map((r,i)=>({sig:sg, r, i, key:sg.id+':'+i})));
+const rowByKey = k => rowsAll().find(x=>x.key===k);
+const pendingRows = () => rowsAll().filter(x=>!S.st[x.key]);
+const pipe = () => ({draft: pendingRows().length, review: 1, delivery: rowsAll().filter(x=>S.st[x.key]==='queued').length});
+const sigPending = sg => sg.rows.some((r,i)=>!S.st[sg.id+':'+i]);
+
+/* ======================= Icons & helpers ======================= */
+const I = {
+  sig:'<svg viewBox="0 0 24 24"><path d="M4 12h3l3-7 4 14 3-7h3"/></svg>',
+  cl:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+  adv:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
+  src:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>',
+  spark:'<svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>'
+};
+const person = (id, lg) => { const p = PEOPLE[id]; return `<span class="ini${lg?' lg':''}" style="background:${p.color}" title="${p.name}">${p.ini}</span>`; };
+const logo = (c, xl) => `<span class="cl-ico${xl?' xl':''}${c.logo?' has-logo':''}" style="background:${c.color}">${c.logo?`<img src="assets/logos/${c.logo}.svg" alt="" onerror="this.parentNode.classList.remove('has-logo');this.remove()">`:''}<b>${c.ini}</b></span>`;
+
+/* ======================= Views ======================= */
+function shell(inner){
+  const nPend = SIGNALS.filter(sigPending).length;
+  const nav=[['signals','Signals & actions',I.sig, nPend?`<span class="count">${nPend}</span>`:''],
+             ['clients','Clients',I.cl,`<span class="count plain">${24+S.added.length}</span>`],
+             ['advisories','Advisories',I.adv,`<span class="count plain">${advisories().length}</span>`],
+             ['sources','Sources',I.src,'']];
+  const active = {review:'signals', approved:'signals'}[S.route] || S.route;
+  return `<div class="app">
+   <nav class="side" aria-label="Main">
+     <div class="logo">Wealth<span>Brain</span></div>
+     <div class="tagline">Regulatory intelligence</div>
+     <div class="nav">${nav.map(n=>`<button data-go="${n[0]}" class="${active===n[0]?'on':''}" ${active===n[0]?'aria-current="page"':''}>${n[2]}${n[1]}${n[3]}</button>`).join('')}</div>
+     <div class="side-team"><div class="label">Team</div>${Object.keys(PEOPLE).map(k=>`<div class="mate">${person(k)}${PEOPLE[k].name}</div>`).join('')}</div>
+     <div class="side-foot"><b>Northlake Privacy Advisory</b>6 consultants · ${24+S.added.length} clients</div>
+   </nav>
+   <div class="main">
+     <header class="top">
+       <div class="searchwrap">
+         <label class="search">${I.search}<span class="sr">Search</span><input id="q" type="text" autocomplete="off" placeholder="Search clients, rules or signals" aria-controls="results"><kbd>/</kbd></label>
+         <div class="results" id="results" role="listbox"></div>
+       </div>
+       <span class="tag-illu">Illustrative data</span>
+       <div class="sp"></div>
+       <div class="who">${PEOPLE[ME].name}<small>${PEOPLE[ME].role}</small></div>
+       ${person(ME,true)}
+     </header>
+     <main class="content" id="content">${inner}</main>
+   </div>
+  </div>`;
+}
+
+function signalsView(){
+  const vis = SIGNALS.map((g,i)=>[g,i]).filter(([g])=>S.filter==='all'||g.kind===S.filter);
+  if(!vis.some(([,i])=>i===S.sel) && vis.length) S.sel = vis[0][1];
+  const sig = SIGNALS[S.sel];
+  const p = pipe(); const waiting = pendingRows().length;
+  const list = vis.map(([g,i])=>{
+    const pend = sigPending(g);
+    return `<button class="sig ${i===S.sel?'on':''}" data-sel="${i}" aria-pressed="${i===S.sel}">
+      <span class="chip ${g.tone}">${g.tag}</span>
+      <h3>${g.title}</h3>
+      <div class="meta">${g.meta}</div>
+      <div class="foot"><span class="conf"><i class="${g.mid?'mid':''}"></i>${g.conf}</span>${pend?`<span class="n">${g.rows.length} client${g.rows.length>1?'s':''} exposed</span>`:`<span class="handled">✓ Handled</span>`}</div>
+    </button>`}).join('');
+  const allDone = !sigPending(sig);
+  return `
+   <div class="head">
+     <div><h1>Signals &amp; actions</h1><div class="sub">Mon, Nov 30 · 3 new signals since Friday · ${waiting? `${waiting} action${waiting>1?'s':''} waiting for approval`:'nothing waiting for approval'} · nothing reaches a client without an advisor</div></div>
+     <div class="sp"></div>
+     <div class="seg" role="group" aria-label="Filter signals">${[['all','All signals'],['official','Official sources'],['client','Client news']].map(f=>`<button data-filter="${f[0]}" class="${S.filter===f[0]?'on':''}" aria-pressed="${S.filter===f[0]}">${f[1]}</button>`).join('')}</div>
+   </div>
+   <div class="grid">
+     <div>
+       <div class="label">New signals</div>
+       ${list}
+       <div class="watch">Watching 7 sources and 24 clients’ news. Last check 6:10 AM.</div>
+     </div>
+     <div>
+       <section class="card detail" aria-label="Selected signal">
+         <span class="chip ${sig.tone}">${sig.tag}</span>
+         <h2>${sig.title}</h2>
+         <div class="meta"><span>${sig.meta}</span>${sig.source?`<a href="${sig.source}" target="_blank" rel="noopener">View source ↗</a>`:''}</div>
+         <div class="changed"><p><b>What changed.</b> ${sig.changed}</p>
+           <div class="trust"><span class="conf"><i class="${sig.mid?'mid':''}"></i><b>${sig.conf}</b></span><br>${sig.trust}</div></div>
+       </section>
+       <section class="card queue" aria-label="Client exposure queue">
+         <div class="qhead"><div class="label">Client exposure queue</div><small>${sig.rows.length} client${sig.rows.length>1?'s':''} · sorted by deadline</small></div>
+         ${allDone?`<div class="caught"><img src="assets/caughtup.svg" alt="" onerror="this.remove()"><div><b>All caught up on this signal.</b><span>Every client has an approved or dismissed action. Approved advisories wait in Client delivery.</span></div></div>`:''}
+         ${sig.rows.map((r,i)=>rowView(sig,r,i)).join('')}
+         <button class="pipe" data-go="advisories" title="Open advisories">Draft advisory<span class="ct">${p.draft}</span><span class="arrow">→</span>Human review<span class="ct">${p.review}</span><span class="arrow">→</span>Client delivery<span class="ct">${p.delivery}</span><span class="note">Nothing reaches a client without advisor approval</span></button>
+       </section>
+     </div>
+   </div>`;
+}
+
+function rowView(sig,r,i){
+  const c = CLIENTS[r.c]; const k = sig.id+':'+i; const st = S.st[k];
+  let tail;
+  if(st==='queued') tail = `<div class="done">✓ <span><b>Approved by ${PEOPLE[ME].name.split(' ')[0]}.</b> ${r.type} queued for delivery to ${c.name}.</span><button class="btn" data-open="${k}">View</button><button class="btn" data-undo="${k}">Undo</button></div>`;
+  else if(st==='dismissed') tail = `<div class="done gray">Dismissed. WealthBrain won’t suggest this again for ${c.name}.<button class="btn" data-undo="${k}">Undo</button></div>`;
+  else tail = `<div class="prop"><div class="spark">${I.spark}</div>
+       <div class="ptext"><small>Proposed action${S.edits[k]?' · edited':''}</small><span>${r.act}</span> <em>· ${r.due}</em></div>
+       <button class="btn primary" data-open="${k}">Review &amp; approve</button>
+       <button class="btn" data-open="${k}" data-mode="edit">Edit</button>
+       <button class="btn ghost" data-dismiss="${k}">Dismiss</button></div>`;
+  const status = st==='queued' ? `<span class="status green">Queued for delivery</span>` : st==='dismissed' ? `<span class="status gray">Dismissed</span>` : `<span class="status ${r.tone}">${r.st}</span>`;
+  return `<div class="row">
+     <div class="rtop">${logo(c)}
+       <div><button class="rname" data-client="${r.c}">${c.name}</button><span class="rsub">${c.ind} · ${c.mk.join(', ')}</span></div>
+       <span class="owner">${person(c.owner)}</span>${status}</div>
+     <div class="why"><b>Why exposed:</b> ${r.why}</div>
+     ${tail}
+   </div>`;
+}
+
+function clientsView(){
+  const all = Object.entries(allClients());
+  const openFor = id => rowsAll().filter(x=>x.r.c===id && !S.st[x.key]).length;
+  return `
+   <div class="head"><div><h1>Clients</h1><div class="sub">What WealthBrain knows about each client, and which rules it watches for them.</div></div>
+     <div class="sp"></div><button class="btn primary lg" data-addclient="1">+ Add client</button></div>
+   <div class="card"><table>
+     <thead><tr><th>Client</th><th>Industry</th><th>Markets</th><th>Regulations watched</th><th>Owner</th><th>Open actions</th><th>Last advisory</th></tr></thead>
+     <tbody>${all.map(([id,c])=>`<tr class="${c.isNew?'new-row':''}" data-client="${id}" tabindex="0">
+       <td><div class="cname">${logo(c)}${esc(c.name)}${c.isNew?' <span class="status lav" style="margin-left:6px">New</span>':''}</div></td>
+       <td class="muted">${esc(c.ind)}</td>
+       <td>${c.mk.map(m=>`<span class="mk">${m}</span>`).join('')}</td>
+       <td>${c.regs.map(g=>`<span class="rg">${esc(g[0])}</span>`).join('')}</td>
+       <td>${person(c.owner)}</td>
+       <td>${openFor(id)?`<b>${openFor(id)}</b>`:'<span class="muted">0</span>'}</td>
+       <td class="muted">${c.last}</td></tr>`).join('')}</tbody></table></div>
+   <div class="watch" style="margin-top:10px">Showing ${all.length} of ${24+S.added.length} clients. Select a client to see its profile.</div>`;
+}
+
+function advisories(){
+  const fromRows = rowsAll().filter(x=>S.st[x.key]!=='dismissed').map(x=>({key:x.key, title:x.r.act, c:x.r.c, type:x.r.type,
+    st: S.st[x.key]==='queued'?'Queued for delivery':'Draft · waiting for approval', tone:S.st[x.key]==='queued'?'green':'yel', who:CLIENTS[x.r.c].owner}));
+  return [...fromRows, ...STATIC_ADV.map(a=>({key:'static:'+a.id, title:a.title, c:a.c, type:a.type, st:a.st, tone:a.tone, who:a.who}))];
+}
+function advisoriesView(){
+  const p = pipe(); const list = advisories();
+  return `<div class="head"><div><h1>Advisories</h1><div class="sub">Every draft WealthBrain prepared, and where it is on the way to the client.</div></div></div>
+   <div class="stats"><div class="stat"><b>${p.draft}</b><span>Drafts waiting for approval</span></div><div class="stat"><b>${p.review}</b><span>In human review</span></div><div class="stat"><b>${p.delivery}</b><span>Queued for client delivery</span></div></div>
+   <div class="card list">${list.map(a=>`<button class="item" data-open="${a.key}">${logo(CLIENTS[a.c])}<div><b>${a.title}</b><small>${CLIENTS[a.c].name} · ${a.type}</small></div><div class="right">${person(a.who)}<span class="status ${a.tone}">${a.st}</span></div></button>`).join('')}</div>`;
+}
+function sourcesView(){
+  return `<div class="head"><div><h1>Sources</h1><div class="sub">Every signal links back to one of these. WealthBrain checks them every morning and labels what is official and what is news.</div></div></div>
+   <div class="card list">${SOURCES.map(s=>`<div class="item"><div><b>${s[0]}</b><small>${s[1]}</small></div><div class="right"><small>Checked ${s[3]}</small><span class="status ${s[2]==='Official source'?'lav':'blue'}">${s[2]}</span></div></div>`).join('')}</div>`;
+}
+
+/* ======================= Drawer: drafts & client profiles ======================= */
+function draftFor(key){
+  if(key.startsWith('static:')){ const a = STATIC_ADV.find(x=>'static:'+x.id===key); return {readonly:true, c:a.c, type:a.type, title:a.title, subject:a.subject, body:a.body, sources:a.sources, st:a.st, tone:a.tone}; }
+  const x = rowByKey(key); return {readonly:false, c:x.r.c, type:x.r.type, title:x.r.act, subject:x.r.subject, body:S.edits[key]||x.r.body, sources:x.r.sources, sig:x.sig, due:x.r.due};
+}
+function openDrawer(kind, id, opts={}){
+  if(!S.drawer) S.lastFocus = document.activeElement;
+  S.drawer = {kind, id};
+  if(kind==='draft'){ S.editing = !!opts.edit; if(!opts.keepChecks) S.checks=[false,false,false]; }
+  renderDrawer();
+  $('drawer').classList.add('show'); $('scrim').classList.add('show');
+  setTimeout(()=>{ const h=$('dTitle'); if(h) h.focus(); }, 30);
+}
+function renderDrawer(){
+  const d = S.drawer; if(!d) return;
+  if(d.kind==='client') return renderClient(d.id);
+  const k = d.id, a = draftFor(k), c = allClients()[a.c], st = S.st[k];
+  const allOk = S.checks.every(Boolean);
+  const head = `<div class="dhead"><button class="x" data-close="1" aria-label="Close">×</button>
+     <span class="chip ${a.readonly?(a.tone==='gray'?'green':'lav'):st==='queued'?'green':'yel'}">${a.readonly?a.st:st==='queued'?'Queued for delivery':'Draft · '+a.type}</span>${!a.readonly&&S.edits[k]?'<span class="status lav edited">Edited by you</span>':''}
+     <h3 id="dTitle" tabindex="-1">${a.title}</h3>
+     <p>${a.readonly?'Read-only. This advisory is outside your queue.':`Drafted by WealthBrain from the “${a.sig.title}” signal and ${c.name}’s client profile. Review before it goes out.`}</p></div>`;
+  const meta = `<div class="meta-line"><span>Client <b>${c.name}</b></span><span>To <b>${c.contact}</b></span><span>Owner <b>${PEOPLE[c.owner].name}</b></span>${a.due?`<span><b>${a.due}</b></span>`:''}</div>`;
+  const letter = `<div class="letter" id="letter" ${S.editing?'contenteditable="true" aria-label="Edit draft"':''}><div class="subj">${a.subject}</div>${a.body}</div>
+     <div class="srcs">${a.sources.map((s,i)=>`<div><b>[${i+1}]</b> ${s}</div>`).join('')}</div>`;
+  let checks = '', foot = '';
+  if(!a.readonly && st!=='queued'){
+    checks = `<div class="checks"><div class="label" style="margin:6px 0 2px">Advisor checklist</div>
+      ${['Facts match the cited sources','Client context is current (products, markets, contacts)','Advice and tone approved'].map((t,i)=>`<label><input type="checkbox" data-check="${i}" ${S.checks[i]?'checked':''}> ${t}</label>`).join('')}</div>`;
+    foot = `<div class="dfoot"><button class="btn primary lg" data-queue="${k}" ${allOk&&!S.editing?'':'disabled'}>Approve &amp; queue for delivery</button>
+      <button class="btn lg" data-editdraft="${k}">${S.editing?'Save edits':'Edit draft'}</button>
+      <span class="hint">${S.editing?'Editing: click Save edits when done':allOk?'Ready to queue':'Tick all three to approve'}</span></div>`;
+  } else if(st==='queued'){
+    foot = `<div class="dfoot"><span class="status green">Approved by ${PEOPLE[ME].name}</span><button class="btn" data-undo="${k}" style="margin-left:auto">Undo approval</button></div>`;
+  }
+  $('drawer').setAttribute('aria-label', 'Review draft');
+  $('drawer').innerHTML = head + `<div class="dbody">${meta}${letter}${checks}</div>` + foot;
+}
+function renderClient(id){
+  const c = allClients()[id];
+  const acts = rowsAll().filter(x=>x.r.c===id);
+  const sigs = SIGNALS.filter(sg=>sg.rows.some(r=>r.c===id));
+  $('drawer').innerHTML = `<div class="dhead"><button class="x" data-close="1" aria-label="Close">×</button>
+     <div style="display:flex;gap:14px;align-items:center">${logo(c,true)}<div><h3 id="dTitle" tabindex="-1" style="margin:0">${esc(c.name)}</h3><p>${esc(c.ind)} · ${c.mk.join(', ')} · Owner ${PEOPLE[c.owner].name}</p></div></div></div>
+   <div class="dbody">
+     <div class="sec"><div class="label">What WealthBrain knows</div>
+       <dl class="kv"><dt>Product</dt><dd>${esc(c.product)}</dd><dt>Main contact</dt><dd>${esc(c.contact)}</dd><dt>Markets</dt><dd>${c.mk.map(m=>`<span class="mk">${m}</span>`).join('')}</dd>
+       <dt>Data and AI use</dt><dd><ul class="bul">${c.uses.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></dd>
+       <dt>Documents</dt><dd>${c.docs.map(d=>`<span class="doc">${I.doc}${esc(d)}</span>`).join('')}<div class="muted" style="font-size:12px">Last read ${c.read}</div></dd></dl></div>
+     <div class="sec"><div class="label">Regulations watched</div>${c.regs.map(g=>`<div class="reg"><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join('')}</div>
+     <div class="sec"><div class="label">Actions</div>${acts.length?acts.map(x=>`<button class="mini" data-open="${x.key}"><div><b>${x.r.act}</b><small>${x.sig.title} · ${x.r.due}</small></div>${S.st[x.key]==='queued'?'<span class="status green">Queued for delivery</span>':S.st[x.key]==='dismissed'?'<span class="status gray">Dismissed</span>':`<span class="status ${x.r.tone}">${x.r.st}</span>`}</button>`).join(''):'<div class="empty">No open actions. WealthBrain will propose one when a signal affects this client.</div>'}</div>
+     <div class="sec"><div class="label">Recent signals</div>${sigs.length?sigs.map(sg=>`<button class="mini" data-gosig="${SIGNALS.indexOf(sg)}"><span class="chip ${sg.tone}">${sg.tag}</span><div><b>${sg.title}</b><small>${sg.meta}</small></div></button>`).join(''):'<div class="empty">No signals yet. Watching from today.</div>'}</div>
+   </div>`;
+}
+function closeDrawer(){
+  if(!S.drawer) return;
+  S.drawer = null; S.editing=false;
+  $('drawer').classList.remove('show'); $('scrim').classList.remove('show');
+  if(['review','review-checked','client-atlas'].includes(location.hash.slice(1))) history.replaceState(null,'','#'+S.route);
+  if(S.lastFocus && document.contains(S.lastFocus)) S.lastFocus.focus();
+}
+
+/* ======================= Add client ======================= */
+const USES = [['auto','Makes automated decisions about people (hiring, lending, pricing)','Automated decisions about people'],['pricing','Personalized pricing or targeted ads','Personalized pricing or targeted ads'],['sensitive','Handles sensitive data (health, biometrics, children)','Sensitive data (health, biometrics or children)'],['sells','Sells AI features to its own customers','Sells AI features to customers']];
+const MARKETS = ['CA','CO','NY','TX','WA','EU'];
+const READS = {'HR technology':['auto'], 'Staffing & recruiting':['auto','sensitive'], 'E-commerce':['pricing'], 'B2B SaaS':['sells'], 'Digital health':['sensitive'], 'Fintech':['auto'], 'Edtech':['sensitive']};
+const READ_TEXT = {auto:'Uses software to screen, score or rank people', pricing:'Personalizes prices or ads using customer profiles', sensitive:'Collects sensitive data (health, biometrics or children)', sells:'Offers AI features to its own customers'};
+function suggestions(f){
+  const m = x=>f.mk.includes(x), u = x=>f.uses.includes(x), out=[];
+  if(m('CA')) out.push(['CCPA/CPRA','Handles personal information of California residents']);
+  if(m('CA') && u('auto')) out.push(['CCPA ADMT','Automated decisions about Californians; rules apply from Jan 1, 2027']);
+  if(m('CA') && (u('pricing')||u('sensitive'))) out.push(['CCPA risk assessment','Profiling or sensitive data may require a documented risk assessment']);
+  if(m('CO') && u('auto')) out.push(['Colorado AI Act','High-risk AI used for consequential decisions in Colorado']);
+  if(m('NY') && u('auto') && /hr|staff|recruit/i.test(f.ind)) out.push(['NYC Local Law 144','Automated employment decision tools used for NYC candidates']);
+  if(m('WA') && u('sensitive')) out.push(['WA My Health My Data','Consumer health data of Washington residents']);
+  if(u('sensitive') && /edtech/i.test(f.ind)) out.push(['COPPA','Online services used by children under 13']);
+  if(m('EU')) out.push(['GDPR','Processes personal data of people in the EU']);
+  if(m('EU') && (u('auto')||u('sells'))) out.push(['EU AI Act','AI used in hiring or sold into the EU market may be high-risk']);
+  return out;
+}
+function openAdd(prefill){
+  S.lastFocus = document.activeElement;
+  S.form = prefill ? {name:'Nova Staffing Group', ind:'Staffing & recruiting', owner:'marcus', url:'novastaffing.example/privacy', read:true, mk:['CA','NY','EU'], uses:['auto','sensitive']}
+                   : {name:'', ind:'', owner:ME, url:'', read:false, mk:[], uses:[]};
+  S.sugOff = {}; renderAdd(); $('modal').classList.add('show');
+  setTimeout(()=>{ const n=$('fName'); if(n) n.focus(); }, 30);
+}
+function renderAdd(){
+  const f=S.form, sug=suggestions(f), on = sug.filter(s=>!S.sugOff[s[0]]).length;
+  $('modal').innerHTML = `<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mform">
+      <h3 id="mTitle">Add client</h3><p>Tell WealthBrain about the client. It reads their documents and suggests which rules to watch.</p>
+      <label class="f"><span>Client name</span><input type="text" id="fName" value="${esc(f.name)}" placeholder="e.g. Nova Staffing Group"></label>
+      <div class="two">
+        <label class="f"><span>Industry</span><select id="fInd">${['','HR technology','Staffing & recruiting','E-commerce','B2B SaaS','Digital health','Fintech','Edtech'].map(o=>`<option ${o===f.ind?'selected':''} value="${o}">${o||'Choose an industry'}</option>`).join('')}</select></label>
+        <label class="f"><span>Owner</span><select id="fOwner">${Object.keys(PEOPLE).map(k=>`<option value="${k}" ${k===f.owner?'selected':''}>${PEOPLE[k].name}</option>`).join('')}</select></label>
+      </div>
+      <div class="f"><span>Client documents</span>
+        <div class="docrow"><input type="text" id="fUrl" value="${esc(f.url)}" placeholder="Website, privacy notice or product docs URL"><button class="btn" type="button" data-readdocs="1" ${f.url.trim()&&f.ind?'':'disabled'}>Read</button></div>
+        ${f.read?`<div class="found"><b>WealthBrain read 4 pages and found:</b><ul>${(READS[f.ind]||[]).map(u=>`<li>${READ_TEXT[u]}</li>`).join('')||'<li>No automated decisions or sensitive data mentioned</li>'}</ul></div>`:`<div class="muted" style="font-size:12px;margin-top:6px">${f.ind?'Paste a link and click Read.':'Choose an industry first, then paste a link.'}</div>`}
+      </div>
+      <div class="f"><span>Markets</span><div class="toggles">${MARKETS.map(x=>`<button type="button" data-mk="${x}" class="${f.mk.includes(x)?'on':''}" aria-pressed="${f.mk.includes(x)}">${x}</button>`).join('')}</div></div>
+      <div class="f" style="margin-bottom:0"><span>Data and AI use</span>${USES.map(u=>`<label class="cb"><input type="checkbox" data-use="${u[0]}" ${f.uses.includes(u[0])?'checked':''}> ${u[1]}</label>`).join('')}</div>
+    </div>
+    <div class="msug">
+      <h4><span class="chip lav">WealthBrain suggests</span></h4>
+      <p>${sug.length?'Rules to watch for this client. Click one to turn it off.':'Pick markets and data use to see which rules apply.'}</p>
+      ${sug.length?sug.map(s=>`<button type="button" class="sg ${S.sugOff[s[0]]?'off':''}" data-sug="${esc(s[0])}" aria-pressed="${!S.sugOff[s[0]]}"><div class="tick">✓</div><div><b>${s[0]}</b><span>${s[1]}</span></div></button>`).join(''):'<div class="empty">No suggestions yet</div>'}
+      <div class="mfoot"><button class="btn primary lg" data-saveclient="1" ${f.name.trim()&&on?'':'disabled'}>Save client</button><button class="btn lg" data-closemodal="1">Cancel</button></div>
+    </div></div>`;
+}
+function closeAdd(){
+  if(!$('modal').classList.contains('show')) return;
+  $('modal').classList.remove('show');
+  if(location.hash.slice(1).startsWith('add')) history.replaceState(null,'','#clients');
+  if(S.lastFocus && document.contains(S.lastFocus)) S.lastFocus.focus();
+}
+function saveClient(){
+  const f=S.form; const sug=suggestions(f).filter(s=>!S.sugOff[s[0]]);
+  if(!f.name.trim()||!sug.length) return;
+  const id='new'+Date.now(); const name=f.name.trim();
+  const ini=name.split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+  S.added.unshift({id, isNew:true, name, ind:f.ind||'Not set', mk:f.mk, owner:f.owner, contact:'Not added yet', color:'var(--lav)', ini,
+    product:'Added today. WealthBrain will fill this in from the client’s documents.', uses:f.uses.map(u=>USES.find(x=>x[0]===u)[2]),
+    docs:f.url.trim()?[f.url.trim()]:['No documents yet'], read:f.read?'today':'not yet', last:'—', regs:sug});
+  $('modal').classList.remove('show'); history.replaceState(null,'','#clients'); S.route='clients'; render();
+  toast(`${name} added. WealthBrain will watch ${sug.length} rule${sug.length>1?'s':''} for them.`, ()=>{ S.added=S.added.filter(c=>c.id!==id); render(); });
+}
+
+/* ======================= Search ======================= */
+let hi = 0;
+function searchResults(q){
+  q = q.trim().toLowerCase(); if(!q) return [];
+  const cl = Object.entries(allClients()).filter(([,c])=>(c.name+' '+c.ind+' '+c.regs.map(r=>r[0]).join(' ')).toLowerCase().includes(q)).map(([id,c])=>({k:'client', id, label:c.name, sub:c.ind}));
+  const sg = SIGNALS.map((s,i)=>[s,i]).filter(([s])=>(s.title+' '+s.meta+' '+s.tag).toLowerCase().includes(q)).map(([s,i])=>({k:'signal', id:i, label:s.title, sub:s.tag}));
+  return [...sg, ...cl].slice(0,7);
+}
+function renderResults(){
+  const box=$('results'), q=$('q').value; const res=searchResults(q);
+  if(!q.trim()){ box.classList.remove('show'); return; }
+  box.innerHTML = res.length? res.map((r,i)=>`<button role="option" class="${i===hi?'hi':''}" data-res="${r.k}:${r.id}">${r.k==='client'?logo(allClients()[r.id]):`<span class="chip ${SIGNALS[r.id].tone}" style="font-size:10px">${r.sub}</span>`}${esc(r.label)}<small>${r.k==='client'?esc(r.sub):'Signal'}</small></button>`).join('') : `<div class="none">No matches for “${esc(q)}”.</div>`;
+  box.classList.add('show');
+}
+function pickResult(v){
+  const [k,id]=v.split(':'); $('results').classList.remove('show');
+  if(k==='client'){ openDrawer('client', id); }
+  else { S.route='signals'; S.filter='all'; S.sel=+id; history.replaceState(null,'','#signals'); render(); }
+}
+
+/* ======================= Toast ======================= */
+let toastTimer, undoFn=null;
+function toast(text, undo){
+  $('toastText').textContent = text; undoFn = undo||null;
+  $('toastUndo').style.display = undo?'':'none';
+  $('toast').classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>$('toast').classList.remove('show'), 5000);
+}
+$('toastUndo').onclick = ()=>{ if(undoFn) undoFn(); $('toast').classList.remove('show'); };
+
+/* ======================= Render & routing ======================= */
+function render(){
+  const v = {signals:signalsView, clients:clientsView, advisories:advisoriesView, sources:sourcesView}[S.route] || signalsView;
+  const scroll = $('content') ? $('content').scrollTop : 0;
+  $('root').innerHTML = shell(v());
+  if($('content')) $('content').scrollTop = scroll;
+  if(S.drawer) renderDrawer();
+}
+function go(route){ S.route=route; history.replaceState(null,'','#'+route); closeDrawer(); render(); if($('content')) $('content').scrollTop=0; }
+function applyHash(){
+  const h = (location.hash||'#signals').slice(1);
+  S.st={}; S.edits={}; S.checks=[false,false,false]; S.sel=0; S.filter='all'; S.drawer=null; S.editing=false;
+  $('drawer').classList.remove('show'); $('scrim').classList.remove('show'); $('modal').classList.remove('show');
+  const at = r => { S.route=r; render(); };
+  switch(h){
+    case 'review': at('signals'); openDrawer('draft','admt:0'); break;
+    case 'review-checked': at('signals'); openDrawer('draft','admt:0'); S.checks=[true,true,true]; renderDrawer(); break;
+    case 'approved': S.st['admt:0']='queued'; at('signals'); break;
+    case 'all-handled': S.st['admt:0']='queued'; S.st['admt:1']='queued'; S.st['admt:2']='dismissed'; at('signals'); break;
+    case 'eu-launch': S.sel=1; at('signals'); break;
+    case 'client-atlas': at('clients'); openDrawer('client','atlas'); break;
+    case 'add': at('clients'); openAdd(false); break;
+    case 'add-filled': at('clients'); openAdd(true); break;
+    default: at(['signals','clients','advisories','sources'].includes(h)?h:'signals');
+  }
+}
+
+/* ======================= Events ======================= */
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.searchwrap')) $('results') && $('results').classList.remove('show');
+  const t = e.target.closest('[data-go],[data-sel],[data-filter],[data-open],[data-dismiss],[data-undo],[data-close],[data-queue],[data-editdraft],[data-client],[data-gosig],[data-addclient],[data-mk],[data-sug],[data-saveclient],[data-closemodal],[data-readdocs],[data-res]');
+  if(!t) return; const d = t.dataset;
+  if(d.go){ go(d.go); return; }
+  if(d.sel!==undefined){ S.sel=+d.sel; render(); return; }
+  if(d.filter){ S.filter=d.filter; render(); return; }
+  if(d.open){ openDrawer('draft', d.open, {edit: d.mode==='edit'}); return; }
+  if(d.dismiss){ const x=rowByKey(d.dismiss); S.st[d.dismiss]='dismissed'; render(); toast(`Dismissed for ${CLIENTS[x.r.c].name}.`, ()=>{ delete S.st[d.dismiss]; render(); }); return; }
+  if(d.undo){ delete S.st[d.undo]; if(S.drawer && S.drawer.id===d.undo){ S.checks=[false,false,false]; } render(); return; }
+  if(d.close){ closeDrawer(); return; }
+  if(d.editdraft){ const k=d.editdraft;
+    if(S.editing){ const el=$('letter'); if(el){ const tmp=el.cloneNode(true); tmp.querySelector('.subj').remove(); S.edits[k]=tmp.innerHTML; } S.editing=false; renderDrawer(); render(); toast('Edits saved to the draft.'); }
+    else { S.editing=true; renderDrawer(); const el=$('letter'); if(el) el.focus(); }
+    return; }
+  if(d.queue){ const k=d.queue; if(!S.checks.every(Boolean)||S.editing) return; const x=rowByKey(k);
+    S.st[k]='queued'; closeDrawer(); render();
+    toast(`${x.r.type} queued for delivery to ${CLIENTS[x.r.c].name}.`, ()=>{ delete S.st[k]; render(); });
+    return; }
+  if(d.client){ openDrawer('client', d.client); return; }
+  if(d.gosig!==undefined){ closeDrawer(); S.route='signals'; S.filter='all'; S.sel=+d.gosig; history.replaceState(null,'','#signals'); render(); return; }
+  if(d.addclient){ openAdd(false); return; }
+  if(d.mk){ const f=S.form; f.mk = f.mk.includes(d.mk)? f.mk.filter(x=>x!==d.mk) : [...f.mk,d.mk]; renderAdd(); return; }
+  if(d.sug){ S.sugOff[d.sug]=!S.sugOff[d.sug]; renderAdd(); return; }
+  if(d.readdocs){ const f=S.form; f.read=true; f.uses=[...new Set([...f.uses, ...(READS[f.ind]||[])])]; renderAdd(); return; }
+  if(d.closemodal){ closeAdd(); return; }
+  if(d.saveclient){ saveClient(); return; }
+  if(d.res){ pickResult(d.res); return; }
+});
+document.addEventListener('change', e=>{
+  const t=e.target;
+  if(t.dataset.check!==undefined){ S.checks[+t.dataset.check]=t.checked; renderDrawer(); const el=document.querySelector(`[data-check="${t.dataset.check}"]`); if(el) el.focus(); }
+  if(t.dataset.use){ const f=S.form; f.uses = t.checked? [...f.uses,t.dataset.use] : f.uses.filter(x=>x!==t.dataset.use); renderAdd(); }
+  if(t.id==='fInd'){ S.form.ind=t.value; S.form.read=false; renderAdd(); }
+  if(t.id==='fOwner'){ S.form.owner=t.value; }
+});
+document.addEventListener('input', e=>{
+  if(e.target.id==='q'){ hi=0; renderResults(); return; }
+  if(e.target.id==='fName' || e.target.id==='fUrl'){
+    if(e.target.id==='fName') S.form.name=e.target.value; else { S.form.url=e.target.value; }
+    const save=document.querySelector('[data-saveclient]'); const on=suggestions(S.form).filter(s=>!S.sugOff[s[0]]).length;
+    if(save) save.disabled = !(S.form.name.trim() && on);
+    const rd=document.querySelector('[data-readdocs]'); if(rd) rd.disabled = !(S.form.url.trim() && S.form.ind);
+  }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ if($('results') && $('results').classList.contains('show')){ $('results').classList.remove('show'); return; } closeAdd(); closeDrawer(); return; }
+  if(e.key==='/' && !/input|textarea|select/i.test(document.activeElement.tagName) && !document.activeElement.isContentEditable){ e.preventDefault(); $('q').focus(); return; }
+  if(e.target.id==='q'){ const res=searchResults(e.target.value);
+    if(e.key==='ArrowDown'){ hi=Math.min(hi+1,res.length-1); renderResults(); e.preventDefault(); }
+    if(e.key==='ArrowUp'){ hi=Math.max(hi-1,0); renderResults(); e.preventDefault(); }
+    if(e.key==='Enter' && res[hi]){ pickResult(res[hi].k+':'+res[hi].id); e.target.blur(); }
+  }
+  if(e.key==='Enter' && e.target.matches('tr[data-client]')) openDrawer('client', e.target.dataset.client);
+});
+$('scrim').onclick = closeDrawer;
+
+/* ======================= Demo guide ======================= */
+$('guide').innerHTML = `
+  <h5>Demo guide</h5>
+  <p>Fictional firm, people and clients. California’s ADMT date is real. Built for the Berkeley Haas EW 295A Demo Day.</p>
+  <ol><li>Pick a signal and see which clients it affects and why.</li><li>Open “Review &amp; approve”, tick the checklist and queue the advisory. Try Edit and Undo too.</li><li>Click a client’s name for its profile.</li><li>Clients → Add client: paste a link, click Read, and watch the suggested rules.</li><li>Press / to search.</li></ol>
+  <div class="label" style="margin:4px 0 6px">Jump to</div>
+  <div class="jl"><a href="#signals">Signals &amp; actions</a><a href="#review-checked">Draft review</a><a href="#approved">Approved</a><a href="#all-handled">All handled</a><a href="#eu-launch">Client news</a><a href="#client-atlas">Client profile</a><a href="#clients">Clients</a><a href="#add-filled">Add client</a><a href="#advisories">Advisories</a><a href="#sources">Sources</a></div>
+  <div class="jl"><a href="#signals">Reset demo</a></div>`;
+$('guideBtn').onclick = ()=>{ const g=$('guide'); g.classList.toggle('show'); $('guideBtn').setAttribute('aria-expanded', g.classList.contains('show')); };
+if(new URLSearchParams(location.search).has('clean')) document.body.classList.add('clean');
+window.addEventListener('hashchange', applyHash);
+applyHash();
+</script>
+</body>
+</html>
