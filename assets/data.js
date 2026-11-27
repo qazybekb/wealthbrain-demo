@@ -9,7 +9,7 @@ const CLIENTS = {
   atlas:{name:'Atlas HR Cloud', ind:'HR technology', mk:['CA','CO','EU'], owner:'priya', contact:'Dana Whitfield, Head of Legal', color:'var(--yel)', ini:'AH', logo:'atlas',
     product:'Applicant tracking and resume screening for mid-size employers.',
     uses:['Ranks applicants with an automated resume-screening model','New: AI scoring of recorded video interviews','Applicant data from California, Colorado and the EU'],
-    docs:['Privacy notice','Product documentation','Customer DPA'], read:'Nov 25', last:'Nov 12',
+    docs:['Privacy notice','Product documentation','Customer DPA'], read:'Nov 27', last:'Nov 12',
     regs:[['CCPA ADMT','Resume screening ranks applicants in California'],['Colorado AI Act','High-risk AI used in employment decisions'],['EU AI Act','AI used in recruitment is classed as high-risk']]},
   juniper:{name:'Juniper Market', ind:'E-commerce', mk:['CA','NY'], owner:'marcus', contact:'Sam Ortiz, Privacy Lead', color:'var(--lav)', ini:'JM', logo:'juniper',
     product:'Online marketplace for home and garden goods.',
@@ -41,46 +41,49 @@ const L = (s)=>s; // marker for literal HTML blocks
 const SIGNALS = [
   {id:'admt', kind:'official', tag:'Official source', tone:'lav', title:'California ADMT compliance deadline approaches',
    meta:'Effective Jan 1, 2027 · California Privacy Protection Agency', conf:'High confidence', mid:false,
+   src:'Regulator · CPPA', agency:'California Privacy Protection Agency', eff:'2027-01-01',
    trust:'Official regulator text', source:'https://cppa.ca.gov/',
    changed:'Businesses that use automated decisionmaking technology (ADMT) to make significant decisions about people, such as hiring, must give a pre-use notice, offer an opt-out or appeal, and answer access requests. Compliance starts January 1, 2027.',
    rows:[
     {c:'atlas', why:'Its resume-screening model ranks applicants for California employers, so customers’ hiring decisions may fall under ADMT.', st:'Needs scope review', tone:'yel',
-     act:'Draft ADMT scope memo and customer notice pack', due:'Due Dec 15', type:'Memo',
+     act:'Draft ADMT scope memo and customer notice pack', due:'Due Dec 15', type:'Memo', hrs:3.5,
      subject:'California ADMT rules: what Atlas HR Cloud needs before January 1, 2027',
      body:L(`<p>Hi Dana,</p><p>California’s rules on automated decisionmaking technology (ADMT) apply from January 1, 2027.<sup>1</sup> Your resume-screening model ranks applicants for employers, so customers that hire in California will need ADMT notices, opt-outs and access responses, and they will ask you for the information to provide them.<sup>2</sup></p><p>We recommend three steps before the deadline:</p><ol><li>Map which customer workflows use the model to make or substantially support hiring decisions.</li><li>Prepare a customer notice pack: a plain-language description of the model, its inputs and how human review works.</li><li>Add product support for applicant opt-out and human-review requests.</li></ol><p>Happy to walk through the scoping on a 30-minute call next week.</p><p>Priya Raman, Northlake Privacy Advisory</p>`),
      sources:['California Privacy Protection Agency, ADMT regulations (official source)','Atlas HR Cloud client profile and release notes (client-provided, Nov 2026)']},
     {c:'juniper', why:'Personalized pricing may not count as a “significant decision”, but the profiling may still need a risk assessment.', st:'Possible risk assessment', tone:'lav',
-     act:'Send risk-assessment questionnaire to Juniper’s privacy lead', due:'Due Dec 18', type:'Email',
+     act:'Send risk-assessment questionnaire to Juniper’s privacy lead', due:'Due Dec 18', type:'Email', hrs:2,
      subject:'Five quick questions about your pricing engine',
      body:L(`<p>Hi Sam,</p><p>California’s updated CCPA regulations add risk-assessment and ADMT duties, with key deadlines in 2027.<sup>1</sup> To check whether Juniper’s personalized pricing is in scope, could you answer five short questions by December 18?</p><ol><li>Which customer data feeds the pricing engine?</li><li>Do prices or offers change based on profiles or inferred traits, such as location, device or purchase history?</li><li>Are any prices or offers withheld from some customers?</li><li>Does a person review pricing rules before they go live?</li><li>Do you share pricing profiles with partners?</li></ol><p>Thanks, Marcus Lee, Northlake Privacy Advisory</p>`),
      sources:['California Privacy Protection Agency, CCPA regulations (official source)','Juniper Market privacy notice (client-provided, read Nov 27)']},
     {c:'brightline', why:'Sells lead scoring to customers; unclear whether any of them use it to make decisions about consumers.', st:'Further facts required', tone:'blue',
-     act:'Email 3 fact-finding questions to Brightline', due:'Due Dec 11', type:'Email',
+     act:'Email 3 fact-finding questions to Brightline', due:'Due Dec 11', type:'Email', hrs:1.5,
      subject:'Three questions about your lead-scoring feature',
      body:L(`<p>Hi Tom,</p><p>California’s ADMT rules take effect on January 1, 2027.<sup>1</sup> Before we advise on whether they affect Brightline or your customers, we need three facts:</p><ol><li>Do any customers use lead scores to make decisions about individual consumers rather than businesses?</li><li>Can customers change how scores are calculated, or is the model fixed?</li><li>Do you store the scored individuals’ personal information yourselves, or only on your customers’ behalf?</li></ol><p>A short reply by December 11 is enough to finish the assessment.</p><p>Elena García, Northlake Privacy Advisory</p>`),
      sources:['California Privacy Protection Agency, ADMT regulations (official source)','Brightline security overview (client-provided, read Nov 20)']}
    ]},
   {id:'juniper-eu', kind:'client', tag:'Client news', tone:'yel', title:'Juniper Market announces EU launch',
    meta:'Client press release · Nov 27', conf:'Medium confidence', mid:true,
+   src:'Client news · Nov 27', agency:'Juniper Market press release',
    trust:'Single source: company announcement', source:null,
    changed:'Juniper Market plans to start selling in Germany and France in Q2 2027. EU customers bring GDPR obligations, and its pricing engine needs a check against GDPR’s rules on automated decisions.',
    rows:[
     {c:'juniper', why:'Selling to EU consumers from Q2 2027; customer data and pricing profiles will move between the EU and the US.', st:'New obligations', tone:'lav',
-     act:'Draft GDPR readiness plan for the EU launch', due:'Due Jan 8', type:'Plan',
+     act:'Draft GDPR readiness plan for the EU launch', due:'Due Jan 8', type:'Plan', hrs:3,
      subject:'EU launch: GDPR readiness plan (draft)',
      body:L(`<p>Hi Sam,</p><p>Congratulations on the EU launch. Before Juniper sells in Germany and France in Q2 2027, we suggest four workstreams:</p><ol><li>Appoint an EU representative, unless Juniper sets up an EU entity.<sup>1</sup></li><li>Update the privacy notice and cookie consent for EU visitors.</li><li>Map transfers of EU customer data to US systems and put a transfer mechanism in place.</li><li>Review the pricing engine against GDPR’s rules on automated decisions and profiling.<sup>1</sup></li></ol><p>We can turn this into a timeline once your launch date is fixed.</p><p>Marcus Lee, Northlake Privacy Advisory</p>`),
      sources:['General Data Protection Regulation, Articles 22 and 27 (official source)','Juniper Market press release, Nov 27 (client news)']}
    ]},
   {id:'atlas-ai', kind:'client', tag:'Product update', tone:'blue', title:'Atlas HR Cloud ships AI interview scoring',
-   meta:'Client release notes · Nov 25', conf:'High confidence', mid:false,
+   meta:'Client release notes · Nov 27', conf:'High confidence', mid:false,
+   src:'Client release notes · Nov 27', agency:'Atlas HR Cloud release notes',
    trust:'Client’s own release notes', source:null,
    changed:'Atlas added AI scoring of recorded video interviews. It is a new automated step in hiring for customers in California, Colorado and the EU.',
    rows:[
     {c:'atlas', why:'A second automated hiring step, used in three regulated markets.', st:'Needs scope review', tone:'yel',
-     act:'Add interview scoring to the ADMT scope memo', due:'Due Dec 15', type:'Addendum',
+     act:'Add interview scoring to the ADMT scope memo', due:'Due Dec 15', type:'Addendum', hrs:1.5,
      subject:'Addendum: AI interview scoring',
      body:L(`<p>Hi Dana,</p><p>Atlas’s new AI scoring of recorded interviews is a second automated step in hiring.<sup>2</sup> We will add it to the ADMT scope memo and flag two more checks:</p><ol><li>Colorado’s AI Act, which sets duties for high-risk AI used in employment decisions.<sup>1</sup></li><li>The EU AI Act, which classes AI used in recruitment as high-risk.<sup>1</sup></li></ol><p>No action is needed from you yet; we will include both in next week’s call.</p><p>Priya Raman, Northlake Privacy Advisory</p>`),
-     sources:['Colorado AI Act and EU AI Act, Annex III (official sources)','Atlas HR Cloud release notes, Nov 25 (client-provided)']}
+     sources:['Colorado AI Act and EU AI Act, Annex III (official sources)','Atlas HR Cloud release notes, Nov 27 (client-provided)']}
    ]}
 ];
 const STATIC_ADV = [
@@ -93,6 +96,9 @@ const STATIC_ADV = [
    body:`<p>Hi Mia,</p><p>Our audit found that parental consent is collected correctly for new accounts. Two follow-ups: shorten how long reading-session recordings are kept, and add a parent-facing summary of what teachers can see.</p><p>Priya Raman, Northlake Privacy Advisory</p>`,
    sources:['FTC COPPA Rule (official source)','Halo Learning school data agreement (client-provided)']}
 ];
+/* Demo "today", and what the morning check screened out as not relevant to any client. */
+const TODAY = new Date(2026, 10, 30);
+const SCREENED = [['Regulator page updates, no rule change', 4], ['Client news, not material', 7]];
 const SOURCES = [
   ['California Privacy Protection Agency','Regulations, enforcement actions and board meetings','Official source','6:00 AM'],
   ['Colorado Attorney General','AI Act rulemaking and guidance','Official source','6:00 AM'],

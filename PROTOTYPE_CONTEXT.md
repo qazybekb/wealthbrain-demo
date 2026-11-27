@@ -81,13 +81,13 @@ Context of use:
 | `--ink` | `#1F1E1B` | Text, primary buttons (near-black) |
 | `--body` / `--muted` / `--faint` | `#3B3A36` / `#6B6A64` / `#9A9992` | Body text, secondary text, hints |
 | `--line` | `#E3E2DB` | Borders |
-| `--lav` | `#BDB4F3` | Brand lavender: "Brain" in the logo, official-source chips, the selected state, the badge |
-| `--yel` | `#F5E9A0` | Pale yellow: client-news chips, "Illustrative data" tag, "needs scope review" |
-| `--blue` | `#ABC4ED` | Product-update chips, "further facts required" |
-| `--green` | `#B7DCC4` | Pipeline strip, approved / queued states |
-| `--focus` | `#7C6FD6` | Keyboard focus ring |
+| `--lav` | `#BDB4F3` | Brand lavender: "Brain" in the logo, the flat "Official source" label, the "Possible risk assessment" status dot |
+| `--yel` | `#F5E9A0` | Pale yellow: client-news label, "Illustrative data" tag, "Needs scope review" status dot |
+| `--blue` | `#ABC4ED` | Product-update label, "Further facts required" status dot |
+| `--green` | `#B7DCC4` | Pipeline strip, "Approved · queued" status dot |
+| `--sel` | `#ECEBE5` | Selected inbox row (warm grey, no colour) |
 
-Each accent has a `-soft` background and an `-ink` text variant, used for status pills.
+The focus ring is near-black (`--ink`). Since the Nov 27 redesign the deck colours appear only as **flat labels with black text**, **status dots** next to plain text, and the **green pipeline strip**, the way the deck itself uses them. There are no tinted fills, no violet text and no coloured side bars ("AI purple" was the main reason the earlier version read as a toy).
 
 ### Why these colors
 
@@ -109,20 +109,20 @@ Each accent has a `-soft` background and an `-ink` text variant, used for status
   - Green = approved or queued, and the pipeline.
   - Near-black is reserved for the one primary action in each row or screen, so the next step is always obvious.
 - **Added for readability, not taken from the deck.**
-  - The deck's pastels are too light for small text, so each accent gets a darker `-ink` text shade on a pale `-soft` fill. Status pills meet WCAG AA contrast this way.
-  - `--focus` (`#7C6FD6`, a deeper lavender) is the keyboard focus ring.
+  - The deck's pastels are too light for text, so text is always near-black or warm grey; the pastels only fill labels (black text on them passes WCAG AA) and status dots (each with a thin dark outline).
+  - The keyboard focus ring is near-black.
 - **Client logo colors** (teal `#1E6F72`, green `#2F6B3F`, orange `#E0782F`, sage `#5E8C6A`, navy `#24395E`, coral `#E0675A`) were picked to stay clearly apart from the status colors, so a client logo never reads as a status.
 - **One deliberate trade-off:** the lavender "Brain" in the logo has low contrast on the off-white background. It is kept because it is the brand mark, and it is never used for body text.
 
-If you change a color, keep these meanings, keep slide 4 and the app matching, and re-check the contrast of every status pill.
+If you change a color, keep these meanings, keep slide 4 and the app matching, and re-check the contrast of every label and status.
 
 - **Logo:** the word "WealthBrain" in a serif (Source Serif 4, weight 600). "Wealth" is `#1F1E1B` and "Brain" is lavender `#BDB4F3`. There is no symbol mark; the favicon is a lavender "W" on a near-black rounded square.
-- **Type:** UI uses the system sans stack (`-apple-system, Segoe UI, Helvetica Neue, Arial`); the serif is used only for the logo. Body text is 14px on desktop and 15px on the phone.
-- **Feel:** calm, editorial, enterprise. It uses plenty of white space and thin borders, with rounded corners of 10–16px. Color is used for meaning (source type, status), not decoration.
+- **Type:** **IBM Plex Sans** for the whole interface (chosen for readability: wide, open letterforms and clear tabular numbers); **Source Serif 4** for the logo, the signal headline and the body of draft letters, so drafts read like documents. Both load from Google Fonts. Body text is 15px on both apps; the smallest running text is 13px and uppercase labels are 12px. Inter was dropped because it is the default look of AI products.
+- **Feel:** calm, editorial, enterprise: research or legal software, not an AI startup. Hairline rules and tables instead of cards, corners of 2–4px, no shadows except on overlays. Color is used for meaning (source type, status), never decoration. One primary (near-black) button per view.
 - **Images:**
-  - six simple geometric SVG logo marks for the fictional client companies (`assets/logos/`);
-  - one spot illustration for the "all caught up" empty state (`assets/caughtup.svg`).
-  - **The owner does not want photos of people.** Avatars are initials on brand colors.
+  - six simple geometric SVG logo marks for the fictional client companies (`assets/logos/`), shown on the Clients page and client profiles only;
+  - `assets/caughtup.svg` (the old empty-state illustration) is no longer used.
+  - **The owner does not want photos of people.** Avatars are initials on a neutral grey circle.
 
 ---
 
@@ -141,16 +141,13 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
   - the signed-in user (name, role, avatar).
 - **Pages:**
   1. **Signals & actions (home):**
-     - Header: the date, "3 new signals since Friday", a live count of actions waiting for approval, and a filter (All signals / Official sources / Client news).
-     - Left column: signal cards. Each shows a tag (Official source / Client news / Product update), title, meta, a confidence dot, and "N clients exposed" or "✓ Handled".
-     - Right column, top: the selected signal's detail, with "What changed", "View source ↗" (official only) and a confidence box.
-     - Right column, below: the **client exposure queue**. Each row has:
-       - logo, client name (opens the profile), industry and markets, owner avatar, status pill;
-       - "Why exposed: …";
-       - a **Proposed action** box (action text, due date) with **Review & approve**, **Edit** and **Dismiss**.
-     - When a row is handled, the action box becomes a green "Approved by Priya … queued for delivery" line (View, Undo) or a grey "Dismissed" line (Undo).
-     - At the bottom, a green **pipeline strip**: "Draft advisory N → Human review N → Client delivery N · Nothing reaches a client without advisor approval". It links to Advisories.
-     - When every row of a signal is handled, an "All caught up on this signal" banner with the illustration appears.
+     - Header: the date, the title, and four computed figures: actions awaiting approval, next deadline, signals screened since Friday (signals + `SCREENED` counts), and analyst time saved (est., the sum of each action's `hrs`).
+     - Left column, **Inbox**: a list of signals (title, short source line, "N clients" or "Handled"), with filter tabs (All / Official / Client news). The selected signal has a warm-grey background. Below: **Screened · no client impact** with counts, then the last-check line.
+     - Right column: a flat source label and the agency, the headline in serif, a meta line (effective date, **days left**, confidence, what it rests on, "View source ↗" for official sources) and "What changed".
+     - **Client exposure** table, **sorted by due date**, with one primary button "Review N drafts". Columns: Client (name opens the profile, status dot underneath), Why exposed, Proposed action (with draft type and hours saved), Owner, Due, and row actions **Review** and **Dismiss**. Edit lives in the draft drawer.
+     - When a row is handled its status becomes "Approved · queued for delivery" (View, Undo) or "Dismissed" (Undo, row muted).
+     - Below the table, the green **pipeline strip**: "Draft advisory N → Human review N → Client delivery N · Nothing reaches a client without advisor approval". It links to Advisories.
+     - When every row of a signal is handled, a plain "All clients handled for this signal" line appears.
   2. **Clients:**
      - Table: client, industry, markets (chips), regulations watched (chips), owner, open actions, last advisory.
      - Click a row (or press Enter on it) to open the profile. **+ Add client** opens the add-client modal.
@@ -205,11 +202,11 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
 ## 5. Core user flows (the golden path)
 
 1. **Triage:** open Signals & actions, pick the California ADMT signal, and read why each of 3 clients is exposed.
-2. **Review & approve:** Atlas HR Cloud → Review & approve. Read the draft memo and its sources, tick the 3-item checklist, then Approve & queue for delivery. A toast with Undo appears, the row turns green, the pipeline moves Draft −1 / Delivery +1, and the sidebar badge updates once the signal is fully handled.
-3. **Edit before approving:** Juniper Market → Edit. Change the text, save ("Edited by you"), tick the checklist, approve.
+2. **Review & approve:** Atlas HR Cloud → Review. Read the draft memo and its sources, tick the 3-item checklist, then Approve & queue for delivery. A toast with Undo appears, the row's status becomes "Approved · queued for delivery", the pipeline moves Draft −1 / Delivery +1, and the sidebar count updates once the signal is fully handled.
+3. **Edit before approving:** Juniper Market → Review → Edit draft. Change the text, tick the checklist (edits are kept), save ("Edited by you"), approve. Closing the drawer while editing also keeps the edits.
 4. **Dismiss:** Brightline → Dismiss. The row turns grey with Undo, and the signal becomes "✓ Handled" when nothing is pending.
 5. **Client context:** click a client name to open the profile. It shows what WealthBrain knows, the rules watched and their reasons, the actions, and the signals.
-6. **Add a client:** Clients → + Add client. Enter a name and industry, paste a document link, click Read (findings appear and data-use boxes tick), pick markets, and watch the suggested rules update. Switch one off, then save. The new row appears with a "New" pill and a toast with Undo, and its profile can be opened.
+6. **Add a client:** Clients → + Add client. Enter a name and industry, paste a document link, click Read (findings appear and data-use boxes tick), pick markets, and watch the suggested rules update. Switch one off, then save. The new row appears with a yellow "New" label and a toast with Undo, and its profile can be opened.
 7. **Find things:** search ("ADMT", "Atlas", "GDPR"), or filter signals by type.
 
 ---
@@ -242,7 +239,7 @@ index.html            desktop app: HTML + CSS + JS in one file, no build step
 mobile/index.html     phone app: same approach; loads ../assets/data.js
 assets/data.js        shared fictional data (PEOPLE, ME, CLIENTS, SIGNALS, STATIC_ADV, SOURCES)
 assets/logos/*.svg    client logo marks (atlas, juniper, brightline, cedar, pioneer, halo)
-assets/caughtup.svg   empty-state illustration
+assets/caughtup.svg   old empty-state illustration (no longer used)
 assets/og.png         link-preview image (1200×630)
 .nojekyll             serve files as-is on GitHub Pages
 ```
@@ -254,12 +251,13 @@ assets/og.png         link-preview image (1200×630)
   - Nothing persists across reloads; that's intentional for demos.
 - **Data shape** (`assets/data.js`):
   - **`CLIENTS[id]`:** `name, ind, mk[] (markets), owner, contact, color, ini, logo, product, uses[], docs[], read, last, regs[[name, reason]]`.
-  - **`SIGNALS[]`:** `id, kind ('official' | 'client'), tag, tone, title, meta, conf, mid, trust, source, changed, rows[]`. Each row has:
+  - **`SIGNALS[]`:** `id, kind ('official' | 'client'), tag, tone, title, meta, conf, mid, trust, source, changed, src (short inbox line), agency, eff (ISO effective date, official only), rows[]`. Each row has:
     - `c, why, st, tone`: the client, why it's exposed, and its status;
-    - `act, due, type`: the proposed action, its due date and its draft type;
+    - `act, due, type, hrs`: the proposed action, its due date, its draft type and the estimated analyst hours it saves;
     - `subject, body (HTML), sources[]`: the draft itself.
   - **`STATIC_ADV[]`:** read-only advisories (one in review, one delivered).
   - **`SOURCES[]`:** `[name, description, type, last checked]`.
+  - **`SCREENED[]`:** `[label, count]` for items the morning check found with no client impact; **`TODAY`**: the demo date (Mon Nov 30, 2026), used for "days left".
 - **Add-client suggestions** are simple rules in `suggestions(form)`. For example, CA + automated decisions → CCPA ADMT; EU → GDPR; EU + (automated decisions or sells AI) → EU AI Act; CO + automated decisions → Colorado AI Act; NY + automated decisions + HR or staffing → NYC Local Law 144; WA + sensitive data → WA My Health My Data; edtech + sensitive data → COPPA.
 - **Run locally:** `python3 -m http.server` in the repo, then open `http://localhost:8000/` and `/mobile/`. Opening `mobile/index.html` as a file may block `../assets/data.js` in some browsers.
 - **Deploy:** push to `main`; GitHub Pages redeploys in about a minute.

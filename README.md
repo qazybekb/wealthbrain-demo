@@ -14,11 +14,11 @@ Built for the Berkeley Haas EW & MBA 295A Demo Day (Dec 3, 2026). The firm, peop
 ## What you can do
 
 - **Signals & actions:**
-  - Pick a signal: an official rule or client news.
-  - See which clients it affects and why.
-  - For each client, review the proposed action.
+  - Header figures: actions awaiting approval, next deadline, signals screened, estimated analyst time saved.
+  - Pick a signal from the inbox: an official rule or client news. Items screened as "no client impact" are counted below it.
+  - See which clients it affects and why, in a table sorted by due date, with the proposed action, owner and due date.
 - **Review & approve:**
-  - Each action opens a drafted memo or email with its sources.
+  - **Review** opens the drafted memo or email with its sources.
   - Edit the draft, tick the advisor checklist, then queue it for delivery.
   - Dismiss and Undo work everywhere.
 - **Clients:**
@@ -57,7 +57,8 @@ Phone (under `mobile/`):
 - **`index.html`:** the desktop app.
 - **`mobile/index.html`:** the phone app.
 - **`assets/data.js`:** the fictional data both apps share: clients, signals and drafts.
-- **`assets/logos/`:** the fictional client logo marks.
-- **`assets/caughtup.svg`:** the empty-state illustration.
+- **`assets/logos/`:** the fictional client logo marks (shown on the Clients page and client profiles).
+
+**Design:** IBM Plex Sans for the interface; Source Serif 4 for the logo, signal headlines and draft letters. The deck's colors are used the way the deck uses them: lavender for the "Brain" in the logo and the "Official source" label, yellow, lavender and blue status dots that match slide 4, the green "Draft advisory → Human review → Client delivery" strip, and the yellow "Illustrative data" tag. No tinted fills or side bars.
 
 These are static files with no build step. To run locally, open `index.html`, or serve the folder with `python3 -m http.server`.
