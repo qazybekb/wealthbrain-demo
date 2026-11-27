@@ -1,0 +1,320 @@
+# WealthBrain prototype: full context for a design and UX review
+
+This brief is for an AI assistant (or designer) asked to **improve the design and the user flows** of the WealthBrain prototypes. It describes the product, the people it serves, what exists today, how it is built, the rules to keep, and where the gaps are.
+
+## Live links
+
+| Version | URL | Notes |
+| --- | --- | --- |
+| Desktop app | https://qazybekb.github.io/wealthbrain-demo/ | Main prototype. The screenshot used on the pitch deck comes from here. |
+| Phone app | https://qazybekb.github.io/wealthbrain-demo/mobile/ | Same data and flows. On a laptop it shows inside a phone frame; on a phone it opens full screen. |
+| Source code | https://github.com/qazybekb/wealthbrain-demo | Static HTML/CSS/JS, served by GitHub Pages from `main`. |
+
+On a screen narrower than 700px, visiting the desktop URL redirects to the phone app (unless the URL contains `?desktop`).
+
+---
+
+## 1. The product in one paragraph
+
+WealthBrain is **regulatory intelligence for boutique privacy and AI-governance advisory firms**: small consultancies (most have fewer than 10 people) that advise many client companies on privacy and AI regulation. When a rule changes, an advisor at a large firm has analysts, data platforms and knowledge systems. An advisor at a boutique has to do it all alone: track the change, work out which clients it affects, and draft a client advisory.
+
+WealthBrain watches official regulatory sources and each client's own news, maps every change to the firm's clients, explains why each client is exposed, and drafts the next step: a memo, email, plan or addendum. **Nothing reaches a client without an advisor's approval.** The pitch line: *"One regulatory signal becomes an advisor-reviewed action, not another unread Google Alert."*
+
+### Business context (keep the prototype consistent with it)
+
+- **Price:** $1,500 per firm per month ($18K a year), self-serve with light onboarding help.
+- **Beachhead:** about 4,555 U.S. privacy and regulatory compliance consulting firms (about $82M a year at full price).
+- **Expansion:**
+  1. adjacent regulatory specialties (fintech, payments) in 2029;
+  2. later, mid-market in-house compliance teams.
+- **Plan:**
+  - Build in Jan–Feb 2027.
+  - Free pilot with about 10 firms in Mar–Apr 2027; about 5 convert to paid in May.
+  - Targets: about 30 / 150 / 600 paying firms at the end of 2027 / 2028 / 2029.
+- **What the pilot must prove:**
+  - willingness to pay;
+  - churn;
+  - cost to acquire a firm;
+  - review time per draft;
+  - AI cost per firm.
+
+  A design that makes these measurable (for example, time saved per regulatory change) is a plus.
+
+### Why the prototype exists
+
+It is shown at **Demo Day (Berkeley Haas, EW & MBA 295A, Dec 3, 2026)** in an 8-minute investor pitch:
+- A screenshot of the desktop **Signals & actions** screen sits on **slide 5 ("Demo")**.
+- The presenter may also click through it live.
+- The deck's product slide (slide 4) shows the same flow as a static picture: official source card → client exposure queue (three clients with statuses) → "Draft advisory → Human review → Client delivery".
+
+What the team asked the prototype to show:
+1. The firm can add a client's information, its markets and its likely regulatory influences.
+2. A place where alerts arrive.
+3. Alerts are turned into **proposed actions** for a consultant to approve and carry out, specific to each client.
+4. The deck's colors and logo are used.
+
+---
+
+## 2. Users
+
+| Person (fictional) | Role | What they need |
+| --- | --- | --- |
+| Priya Raman | Principal; the signed-in user | See what changed overnight, which clients it affects, and approve the right next step quickly, with sources she can trust. |
+| Marcus Lee | Senior consultant | Owns some clients; drafts are routed to him. |
+| Elena García | Privacy counsel | Owns some clients; reviews legal wording. |
+
+Firm: **Northlake Privacy Advisory**: 6 consultants, 24 clients (6 shown).
+
+Context of use:
+- **Desktop:** at the desk on Monday morning, triaging a queue.
+- **Phone:** between meetings, reviewing and approving one action at a time.
+
+---
+
+## 3. Brand and visual system (from the pitch deck)
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| `--bg` | `#FAFAF8` | Page background (warm off-white) |
+| `--panel` | `#FFFFFF` | Cards, tables, drawers |
+| `--side` | `#F0EFEA` | Desktop sidebar |
+| `--ink` | `#1F1E1B` | Text, primary buttons (near-black) |
+| `--body` / `--muted` / `--faint` | `#3B3A36` / `#6B6A64` / `#9A9992` | Body text, secondary text, hints |
+| `--line` | `#E3E2DB` | Borders |
+| `--lav` | `#BDB4F3` | Brand lavender: "Brain" in the logo, official-source chips, the selected state, the badge |
+| `--yel` | `#F5E9A0` | Pale yellow: client-news chips, "Illustrative data" tag, "needs scope review" |
+| `--blue` | `#ABC4ED` | Product-update chips, "further facts required" |
+| `--green` | `#B7DCC4` | Pipeline strip, approved / queued states |
+| `--focus` | `#7C6FD6` | Keyboard focus ring |
+
+Each accent has a `-soft` background and an `-ink` text variant, used for status pills.
+
+- **Logo:** the word "WealthBrain" in a serif (Source Serif 4, weight 600). "Wealth" is `#1F1E1B` and "Brain" is lavender `#BDB4F3`. There is no symbol mark; the favicon is a lavender "W" on a near-black rounded square.
+- **Type:** UI uses the system sans stack (`-apple-system, Segoe UI, Helvetica Neue, Arial`); the serif is used only for the logo. Body text is 14px on desktop and 15px on the phone.
+- **Feel:** calm, editorial, enterprise. It uses plenty of white space and thin borders, with rounded corners of 10–16px. Color is used for meaning (source type, status), not decoration.
+- **Images:**
+  - six simple geometric SVG logo marks for the fictional client companies (`assets/logos/`);
+  - one spot illustration for the "all caught up" empty state (`assets/caughtup.svg`).
+  - **The owner does not want photos of people.** Avatars are initials on brand colors.
+
+---
+
+## 4. Information architecture
+
+### Desktop (`index.html`)
+
+- **Left sidebar:**
+  - logo and the tagline "Regulatory intelligence";
+  - nav: **Signals & actions** (badge = signals with pending actions), **Clients** (count), **Advisories** (count), **Sources**;
+  - the team list (initial avatars);
+  - the firm name.
+- **Top bar:**
+  - search box (press `/` to focus; arrow keys and Enter pick a result; results are signals and clients);
+  - a yellow "Illustrative data" tag;
+  - the signed-in user (name, role, avatar).
+- **Pages:**
+  1. **Signals & actions (home):**
+     - Header: the date, "3 new signals since Friday", a live count of actions waiting for approval, and a filter (All signals / Official sources / Client news).
+     - Left column: signal cards. Each shows a tag (Official source / Client news / Product update), title, meta, a confidence dot, and "N clients exposed" or "✓ Handled".
+     - Right column, top: the selected signal's detail, with "What changed", "View source ↗" (official only) and a confidence box.
+     - Right column, below: the **client exposure queue**. Each row has:
+       - logo, client name (opens the profile), industry and markets, owner avatar, status pill;
+       - "Why exposed: …";
+       - a **Proposed action** box (action text, due date) with **Review & approve**, **Edit** and **Dismiss**.
+     - When a row is handled, the action box becomes a green "Approved by Priya … queued for delivery" line (View, Undo) or a grey "Dismissed" line (Undo).
+     - At the bottom, a green **pipeline strip**: "Draft advisory N → Human review N → Client delivery N · Nothing reaches a client without advisor approval". It links to Advisories.
+     - When every row of a signal is handled, an "All caught up on this signal" banner with the illustration appears.
+  2. **Clients:**
+     - Table: client, industry, markets (chips), regulations watched (chips), owner, open actions, last advisory.
+     - Click a row (or press Enter on it) to open the profile. **+ Add client** opens the add-client modal.
+  3. **Advisories:**
+     - Three stat cards: drafts waiting, in human review, queued for delivery.
+     - A list of every advisory with client logo, owner and status. Click to open the draft.
+  4. **Sources:**
+     - The watched official sources (California Privacy Protection Agency, Colorado AG, European Commission, EDPB, FTC, Washington AG) and client news pages, each with its last check time and a type label.
+- **Right drawer: draft review**
+  - Status chip and title.
+  - A "Drafted by WealthBrain from the '<signal>' signal and <client>'s profile" line, plus client / to / owner / due meta.
+  - The **draft letter** with numbered citations and a sources list.
+  - An **advisor checklist** with 3 checkboxes.
+  - Footer buttons:
+    - **Approve & queue for delivery**, enabled only when all three are ticked and the draft isn't being edited;
+    - **Edit draft**, which makes the letter editable and changes to Save edits; edits show an "Edited by you" tag.
+  - Read-only advisories (outside the user's queue) show no actions.
+- **Right drawer: client profile**
+  - "What WealthBrain knows": product, main contact, markets, data and AI use, documents read with a last-read date.
+  - **Regulations watched**, each with a one-line reason.
+  - **Actions**: links to drafts, with status.
+  - **Recent signals**: links to the signal.
+- **Add client modal** (two columns):
+  - Left column:
+    - name, industry, owner;
+    - **Client documents**: a link field plus a **Read** button, which simulates reading and lists what was found, auto-ticking data-use boxes;
+    - markets (toggle chips: CA, CO, NY, TX, WA, EU);
+    - data and AI use checkboxes (automated decisions about people / personalized pricing or ads / sensitive data / sells AI features).
+  - Right column: **WealthBrain suggests**, regulation cards with reasons that update live. Click a card to switch it off.
+  - **Save client** adds the client at the top of the table, marked "New", with a toast and Undo.
+- **Toasts:** at the bottom center, with Undo, announced to screen readers.
+- **Demo guide:** a small floating button (hidden with `?clean`). It lists tasks to try and "Jump to" deep links.
+
+### Phone (`mobile/index.html`)
+
+- **Bottom tab bar:** Signals (badge), Clients, Advisories, Sources.
+- **Root screens** have an app bar with the logo, a "Demo" tag, a search button and an avatar. **Pushed screens** have "‹ Back" and a centered title.
+- **Screens:**
+  - **Home:** "Good morning, Priya", the count of actions waiting, a tappable green pipeline card (Drafts → In review → To deliver), filter chips, and signal cards.
+  - **Signal detail:** tag, title, meta, "View source ↗", a "What changed" box and a confidence line. Then "Clients exposed · N" cards, each with logo, name (opens the profile), owner, status, why exposed, and a proposed-action box with **Review & approve** (full width) and **Dismiss**. Handled cards show a done line with Undo.
+  - **Review draft:** full screen with the letter, sources and checklist. A sticky footer holds **Edit / Save** and **Approve & queue** (disabled until all three boxes are ticked). The tab bar is hidden on this screen.
+  - **Clients:** a filter field, a list (logo, name, rules, count of open actions, chevron), and a floating **+** button for Add client.
+  - **Client profile:** the same sections as the desktop drawer.
+  - **Add client:** the same form as desktop, stacked, with a sticky **Save client**.
+  - **Advisories:** stat cards and a list.
+  - **Sources:** a list.
+  - **Search:** a field with results (signals and clients).
+- **Frame mode** (screens wider than 860px): a centered 390×844 phone frame with a fake status bar. The left panel has the title, "Try this" steps, "Jump to" links and a link to the desktop app; the right panel has "What's in this version".
+
+---
+
+## 5. Core user flows (the golden path)
+
+1. **Triage:** open Signals & actions, pick the California ADMT signal, and read why each of 3 clients is exposed.
+2. **Review & approve:** Atlas HR Cloud → Review & approve. Read the draft memo and its sources, tick the 3-item checklist, then Approve & queue for delivery. A toast with Undo appears, the row turns green, the pipeline moves Draft −1 / Delivery +1, and the sidebar badge updates once the signal is fully handled.
+3. **Edit before approving:** Juniper Market → Edit. Change the text, save ("Edited by you"), tick the checklist, approve.
+4. **Dismiss:** Brightline → Dismiss. The row turns grey with Undo, and the signal becomes "✓ Handled" when nothing is pending.
+5. **Client context:** click a client name to open the profile. It shows what WealthBrain knows, the rules watched and their reasons, the actions, and the signals.
+6. **Add a client:** Clients → + Add client. Enter a name and industry, paste a document link, click Read (findings appear and data-use boxes tick), pick markets, and watch the suggested rules update. Switch one off, then save. The new row appears with a "New" pill and a toast with Undo, and its profile can be opened.
+7. **Find things:** search ("ADMT", "Atlas", "GDPR"), or filter signals by type.
+
+---
+
+## 6. Deep links (for slides and demos)
+
+Desktop. Add `?clean` before the hash to hide the demo guide, e.g. `/?clean#signals`.
+
+| Hash | State |
+| --- | --- |
+| `#signals` | Home: the default state used for the slide-5 screenshot |
+| `#review` / `#review-checked` | Atlas draft open, with the checklist empty or ticked |
+| `#approved` | Atlas action approved and queued |
+| `#all-handled` | ADMT signal fully handled (empty-state banner) |
+| `#eu-launch` | Client news signal selected |
+| `#client-atlas` | Client profile drawer |
+| `#add` / `#add-filled` | Add client modal, empty or pre-filled |
+| `#clients`, `#advisories`, `#sources` | Those pages |
+
+Phone (`/mobile/`): `#signals`, `#signal-0`, `#draft`, `#draft-checked`, `#approved`, `#client-atlas`, `#add-filled`, `#search`, `#clients`, `#advisories`, `#sources`.
+
+Every hash change resets the demo state, so a link always opens a clean, known state.
+
+---
+
+## 7. How it is built
+
+```
+index.html            desktop app: HTML + CSS + JS in one file, no build step
+mobile/index.html     phone app: same approach; loads ../assets/data.js
+assets/data.js        shared fictional data (PEOPLE, ME, CLIENTS, SIGNALS, STATIC_ADV, SOURCES)
+assets/logos/*.svg    client logo marks (atlas, juniper, brightline, cedar, pioneer, halo)
+assets/caughtup.svg   empty-state illustration
+assets/og.png         link-preview image (1200×630)
+.nojekyll             serve files as-is on GitHub Pages
+```
+
+- **Rendering:** plain JS. Each app keeps one state object `S`, renders whole views with template strings into `#root` (desktop) or `#app` (phone), and handles events by delegation on `data-*` attributes (`data-open`, `data-dismiss`, `data-undo`, `data-queue`, `data-client`, `data-push`, `data-tab`, and so on).
+- **State:**
+  - Per-action status lives in `S.st` (`undefined` = pending, `'queued'`, `'dismissed'`), and edited drafts in `S.edits`.
+  - Pipeline counts are computed: draft = pending actions, review = 1 (a static advisory), delivery = queued actions.
+  - Nothing persists across reloads; that's intentional for demos.
+- **Data shape** (`assets/data.js`):
+  - **`CLIENTS[id]`:** `name, ind, mk[] (markets), owner, contact, color, ini, logo, product, uses[], docs[], read, last, regs[[name, reason]]`.
+  - **`SIGNALS[]`:** `id, kind ('official' | 'client'), tag, tone, title, meta, conf, mid, trust, source, changed, rows[]`. Each row has:
+    - `c, why, st, tone`: the client, why it's exposed, and its status;
+    - `act, due, type`: the proposed action, its due date and its draft type;
+    - `subject, body (HTML), sources[]`: the draft itself.
+  - **`STATIC_ADV[]`:** read-only advisories (one in review, one delivered).
+  - **`SOURCES[]`:** `[name, description, type, last checked]`.
+- **Add-client suggestions** are simple rules in `suggestions(form)`. For example, CA + automated decisions → CCPA ADMT; EU → GDPR; EU + (automated decisions or sells AI) → EU AI Act; CO + automated decisions → Colorado AI Act; NY + automated decisions + HR or staffing → NYC Local Law 144; WA + sensitive data → WA My Health My Data; edtech + sensitive data → COPPA.
+- **Run locally:** `python3 -m http.server` in the repo, then open `http://localhost:8000/` and `/mobile/`. Opening `mobile/index.html` as a file may block `../assets/data.js` in some browsers.
+- **Deploy:** push to `main`; GitHub Pages redeploys in about a minute.
+
+---
+
+## 8. Rules to keep (non-negotiable)
+
+1. **Human in the loop.**
+   - Every client-facing output needs an explicit advisor approval: the checklist, then approve.
+   - Keep Undo on every approval and dismissal.
+   - Keep the line "Nothing reaches a client without advisor approval".
+2. **Trust signals stay visible:**
+   - the source type (official vs. client news);
+   - a "View source" link for official sources;
+   - the confidence level and what it rests on;
+   - numbered citations in every draft.
+3. **Fictional data, clearly labeled.**
+   - Keep the "Illustrative data" / "Demo" tag.
+   - The firm, people and clients are invented.
+   - The only real fact used on purpose is California's ADMT compliance date (Jan 1, 2027, California Privacy Protection Agency). Real laws may be named as rules being watched (GDPR, EU AI Act, Colorado AI Act, NYC Local Law 144, COPPA, GLBA, WA My Health My Data), but **don't invent real regulator events, dates or quotes**, and don't use real company names or logos.
+4. **No photos of people.** Use initials avatars. Product imagery is fine: logos, icons, empty-state illustrations.
+5. **Brand:** keep the palette, the serif logo and the calm editorial tone. Color must keep meaning something.
+6. **Slide constraint:**
+   - The desktop `/?clean#signals` view must fit **1600×900 (16:9)** with all three client rows **and the pipeline strip** visible; it is screenshotted at 2× for slide 5.
+   - Re-check this after any layout change.
+7. **Static and portable:**
+   - It must run on GitHub Pages with no server, secrets or build step (or, if you add a build, commit the built output and keep the same URLs).
+   - Keep the shared `assets/data.js` so desktop and phone never drift apart.
+   - Keep the deep links working.
+8. **Accessibility:**
+   - keyboard reachable;
+   - visible focus;
+   - dialogs labeled, closable with Escape, returning focus;
+   - toasts announced to screen readers;
+   - text contrast at WCAG AA (the lavender logo word is the one deliberate exception);
+   - tap targets ≥ 44px on the phone.
+9. **No secrets in the repo.** It is public.
+
+---
+
+## 9. Known gaps and ideas to improve
+
+These are prioritized suggestions, not decisions. Use judgment.
+
+### User flow
+1. **First-run onboarding:** connect the firm, import the client list (CSV or CRM), set watched jurisdictions. Today the app starts already set up.
+2. **Client delivery is only a count.** The flow stops at "queued for delivery". Consider a delivery step: send via email or client portal, delivery confirmation, a client acknowledgement.
+3. **Assign and route.** Drafts could be assigned to the client owner, with "Needs Priya's sign-off" vs. "Marcus can approve" (approval rights by seniority).
+4. **Batch actions.** When one signal affects many clients, let the advisor approve similar actions in bulk, while still showing each draft.
+5. **Show the change itself.** For official sources, a side-by-side or redline of the rule text ("what changed" vs. the previous version) would build trust.
+6. **Explain confidence.** Make "High confidence" expandable: which sources agree, when they were last checked, what is uncertain.
+7. **Deadlines view.** A calendar or timeline of upcoming effective dates and action due dates across clients.
+8. **Time saved.** Show an estimate per signal (manual triage vs. WealthBrain). This is a key pilot metric.
+9. **Feedback loop.** "Not relevant for this client" on a dismissal, which improves future mapping. The current Dismiss has no reason.
+10. **Notifications.** On the phone: a push-style notification ("New official signal affects 3 clients") that deep-links to the signal.
+11. **Draft history.** Versions and diffs between WealthBrain's draft and the advisor's edits.
+12. **Empty, loading and error states** for every list, including the first day with no signals and a failed source check.
+
+### Design
+1. **Stronger hierarchy on the home page.** At a glance: what's new, what's urgent (due soonest), and what's waiting on me. Consider a compact "Today" summary.
+2. **Status system.** Make the statuses (Needs scope review / Possible risk assessment / Further facts required / New obligations / Queued / Dismissed) a consistent, documented set with icons as well as color.
+3. **Signal cards:** show the due or effective date prominently, and sort by urgency.
+4. **Draft reader:** better typography for long letters (measure, spacing), sticky citations, and the ability to click a citation to see the source excerpt.
+5. **Tablet and smaller laptops.** The desktop app has a minimum width of 1180px. Consider a layout for 1024–1180px.
+6. **Dark mode** (optional): tokens are already centralized.
+7. **Motion:** subtle transitions when a row changes state and when the pipeline counts change.
+
+### Content
+- **Drafts are short and generic.** Each could show the client-specific facts it used ("from Atlas's product docs, read Nov 25").
+- **More signals and clients** would make it feel lived in, for example a fourth signal of a different kind, such as an enforcement action labeled illustrative.
+
+---
+
+## 10. Definition of done for a redesign
+
+- [ ] Both live URLs still work, and every deep link in section 6 opens the right state.
+- [ ] Golden-path flows 1–7 in section 5 work on desktop and phone, with Undo, and with no console errors.
+- [ ] `/?clean#signals` at 1600×900 shows the three client rows and the pipeline strip, ready for slide 5.
+- [ ] The phone version at 375×812 has no sideways scrolling and every tap target is ≥ 44px.
+- [ ] Brand palette, serif logo, "Illustrative data" tag and the human-in-the-loop line are kept.
+- [ ] No people photos, no real company logos, no invented real-world regulatory facts.
+- [ ] Data lives in `assets/data.js` and is shared by both apps.
+- [ ] Keyboard and screen-reader basics pass (section 8).
+- [ ] README and this file are updated to describe any new screens or links.
