@@ -153,9 +153,10 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
      - Header: the date, the title, and four computed figures: actions awaiting approval, next deadline, signals screened since Friday (signals + `SCREENED` counts), and analyst time saved (est., the sum of each action's `hrs`).
      - Left column, **Inbox**: a list of signals (title, short source line, "N clients" or "Handled"), with filter tabs (All / Official / Client news). The selected signal has a warm-grey background. Below: **Screened · no client impact** with counts, then the last-check line.
      - Right column: a flat source label and the agency, the headline in serif, a meta line (effective date, **days left**, confidence, what it rests on, "View source ↗" for official sources) and "What changed".
-     - **Client exposure** table, **sorted by due date**, with one primary button "Review N drafts". Columns: Client (name opens the profile, status dot underneath), Why exposed, Proposed action (with draft type and hours saved), Owner, Due, and row actions **Review** and **Dismiss**. Edit lives in the draft drawer.
+     - **Client exposure queue** table (slide 4's wording), **sorted by due date**, with one primary button "Review N drafts". Rows are dated so that due-date order equals slide 4's order (scope review Dec 11, risk assessment Dec 15, facts required Dec 18). Columns: Client (name opens the profile, with the **watched rule** that triggered it), **Status** (slide 4's code, 14px ink text with a 12px dot), Why exposed, Proposed action (with draft type and hours saved), Owner, Due, and row actions **Review** and **Dismiss**. Edit lives in the draft drawer.
      - When a row is handled its status becomes "Approved · queued for delivery" (View, Undo) or "Dismissed" (Undo, row muted).
-     - Below the table, the warm-grey **pipeline strip**: "Draft advisory N → Human review N → Client delivery N · Nothing reaches a client without advisor approval". It links to Advisories.
+     - Draft drawer: "Draft i of n for this signal", the advisor checklist in the always-visible footer ("N of 3 · nothing reaches a client without your approval"), **Next draft**, and after approval it moves straight to the next pending draft.
+     - Below the table, the warm-grey **pipeline strip**, counting **this signal only**. A draft is in Draft advisory until an advisor opens it, then Human review, then Client delivery once approved (initial view 3 → 0 → 0): "Draft advisory N → Human review N → Client delivery N · Nothing reaches a client without advisor approval". It links to Advisories.
      - When every row of a signal is handled, a plain "All clients handled for this signal" line appears.
   2. **Clients:**
      - Table: client, industry, markets (chips), regulations watched (chips), owner, open actions, last advisory.
@@ -176,7 +177,7 @@ If you change a color, keep these meanings, keep slide 4 and the app matching, a
   - Read-only advisories (outside the user's queue) show no actions.
 - **Right drawer: client profile**
   - "What WealthBrain knows": product, main contact, markets, data and AI use, documents read with a last-read date.
-  - **Regulations watched**, each with a one-line reason.
+  - **Rules watched**, each with a one-line reason and, when a signal has hit it, "N open actions in the exposure queue". This is the story from the Nov 27 team meeting: WealthBrain watches these rules for each client, and every change becomes an open action in the queue.
   - **Actions**: links to drafts, with status.
   - **Recent signals**: links to the signal.
 - **Add client modal** (two columns):
@@ -263,6 +264,7 @@ assets/og.png         link-preview image (1200×630)
   - **`SIGNALS[]`:** `id, kind ('official' | 'client'), tag, tone, title, meta, conf, mid, trust, source, changed, src (short inbox line), agency, eff (ISO effective date, official only), rows[]`. Each row has:
     - `c, why, st, tone`: the client, why it's exposed, and its status;
     - `act, due, type, hrs`: the proposed action, its due date, its draft type and the estimated analyst hours it saves;
+    - `rule`: the watched rule (or rules, comma-separated) that triggered the action. It must match names in the client's `regs`, so the client profile can show "N open actions in the exposure queue" next to that rule;
     - `subject, body (HTML), sources[]`: the draft itself.
   - **`STATIC_ADV[]`:** read-only advisories (one in review, one delivered).
   - **`SOURCES[]`:** `[name, description, type, last checked]`.
