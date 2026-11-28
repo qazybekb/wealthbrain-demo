@@ -259,7 +259,7 @@ h2{text-wrap:balance} .why{text-wrap:pretty}
 </div>
 
 <!-- Bump ?v= whenever assets/data.js changes: GitHub Pages lets browsers cache it for 10 minutes. -->
-<script src="../assets/data.js?v=2026-11-27d"></script>
+<script src="../assets/data.js?v=2026-11-27e"></script>
 <script>
 /* ---------- state & helpers (mirrors the desktop app) ---------- */
 const S={tab:'signals', stack:[], filter:'all', st:{}, edits:{}, checks:[false,false,false], editing:false, added:[], form:null, sugOff:{}, cq:'', q:''};
@@ -300,6 +300,7 @@ function homeView(){
   const vis=SIGNALS.map((g,i)=>[g,i]).filter(([g])=>S.filter==='all'||g.kind===S.filter);
   const screened=SIGNALS.length+SCREENED.reduce((n,s)=>n+s[1],0);
   return `<h1>Good morning, ${PEOPLE[ME].name.split(' ')[0]}</h1><p class="sub">Mon, Nov 30 · ${screened} signals screened · ${w?`${w} action${w>1?'s':''} waiting for you`:'nothing waiting for you'}</p>
+   <div class="label" style="margin:14px 0 0">Pipeline · all signals</div>
    <button class="pipecard" data-tab="advisories" aria-label="Open advisories"><div><b>${p.draft}</b><span>Draft advisory</span></div><i>→</i><div><b>${p.review}</b><span>Human review</span></div><i>→</i><div><b>${p.delivery}</b><span>Client delivery</span></div></button>
    <div class="filters" role="group" aria-label="Filter signals">${[['all','All signals'],['official','Official sources'],['client','Client news']].map(f=>`<button data-filter="${f[0]}" class="${S.filter===f[0]?'on':''}" aria-pressed="${S.filter===f[0]}">${f[1]}</button>`).join('')}</div>
    ${vis.map(([g,i])=>`<button class="sig" data-push="signal:${i}"><span class="chip ${g.tone}">${g.tag}</span><h3>${g.title}</h3><div class="meta">${g.meta}</div>
@@ -331,7 +332,7 @@ function draftData(k){
 }
 function draftView(k){
   const a=draftData(k), c=allClients()[a.c], st=S.st[k];
-  const chip = a.ro ? `<span class="status ${a.tone}">${a.st}</span>` : st==='queued' ? '<span class="status green">Queued for delivery</span>' : `<span class="status yel">Draft · ${a.type}</span>`;
+  const chip = a.ro ? `<span class="status ${a.tone==='lav'?'':a.tone}">${a.st}</span>` : st==='queued' ? '<span class="status green">Queued for delivery</span>' : `<span class="status">Draft · ${a.type}</span>`;
   return `<div style="margin-top:12px">${chip}${!a.ro&&S.edits[k]?' <span class="status lav">Edited by you</span>':''}</div>
    <h2>${a.title}</h2>
    <div class="metarow"><span>Client <b>${c.name}</b></span><span>To <b>${c.contact}</b></span>${a.due?`<span><b>${a.due}</b></span>`:''}</div>
@@ -367,8 +368,8 @@ function clientView(id){
 }
 function advisoriesView(){
   const p=pipe();
-  const rows=rowsAll().filter(x=>S.st[x.key]!=='dismissed').map(x=>({k:x.key,t:x.r.act,c:x.r.c,st:S.st[x.key]==='queued'?'Queued for delivery':'Waiting for approval',tone:S.st[x.key]==='queued'?'green':'yel'}));
-  const all=[...rows,...STATIC_ADV.map(a=>({k:'static:'+a.id,t:a.title,c:a.c,st:a.st,tone:a.tone}))];
+  const rows=rowsAll().filter(x=>S.st[x.key]!=='dismissed').map(x=>({k:x.key,t:x.r.act,c:x.r.c,st:S.st[x.key]==='queued'?'Queued for delivery':'Waiting for approval',tone:S.st[x.key]==='queued'?'green':''}));
+  const all=[...rows,...STATIC_ADV.map(a=>({k:'static:'+a.id,t:a.title,c:a.c,st:a.st,tone:a.tone==='lav'?'':a.tone}))];
   return `<h1>Advisories</h1><p class="sub">Every draft on its way to a client</p>
    <div class="stats"><div class="stat s-draft"><b>${p.draft}</b><span>Draft advisory</span></div><div class="stat s-review"><b>${p.review}</b><span>Human review</span></div><div class="stat s-deliv"><b>${p.delivery}</b><span>Client delivery</span></div></div>
    <div class="listcard" style="margin-top:12px">${all.map(a=>`<button class="lrow" data-push="draft:${a.k}">${logo(CLIENTS[a.c],'sm')}<div class="tx"><b>${a.t}</b><small>${CLIENTS[a.c].name}</small><span class="status ${a.tone}" style="margin-top:5px">${a.st}</span></div>${I.chev.replace('<svg','<svg class="chev"')}</button>`).join('')}</div>`;
@@ -440,7 +441,7 @@ function render(){
 }
 function push(v){
   if(v==='add') S.form={name:'',ind:'',owner:ME,url:'',read:false,mk:[],uses:[]}, S.sugOff={};
-  if(v.startsWith('draft:')){ S.checks=[false,false,false]; S.editing=false; const k=v.slice(6); if(!k.startsWith('static:')) (S.reviewed=S.reviewed||{})[k]=true; }
+  if(v.startsWith('draft:')){ S.checks=[false,false,false]; S.editing=false; }
   S.stack.push({v}); render();
   if(v==='search') setTimeout(()=>{const q=$('q'); if(q) q.focus();},30);
 }
@@ -477,7 +478,8 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('change', e=>{
   const t=e.target;
-  if(t.dataset.check!==undefined){ S.checks[+t.dataset.check]=t.checked; const f=document.querySelector('.footer'); if(f) f.outerHTML=draftFooter(top_().v.split(/:(.+)/)[1]); }
+  if(t.dataset.check!==undefined){ S.checks[+t.dataset.check]=t.checked;
+    const dk=top_().v.split(/:(.+)/)[1]; if(S.checks.some(Boolean) && dk && !dk.startsWith('static:')) (S.reviewed=S.reviewed||{})[dk]=true; const f=document.querySelector('.footer'); if(f) f.outerHTML=draftFooter(top_().v.split(/:(.+)/)[1]); }
   if(t.dataset.use){ const f=S.form; f.uses=t.checked?[...f.uses,t.dataset.use]:f.uses.filter(x=>x!==t.dataset.use); render(); }
   if(t.id==='fInd'){ S.form.ind=t.value; S.form.read=false; render(); }
   if(t.id==='fOwner'){ S.form.owner=t.value; }

@@ -111,7 +111,7 @@ h1{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:2px 0 0;line-heig
 .kpi span{font-size:13px;color:var(--muted)}
 
 /* signals: inbox + detail */
-.cols{display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:start}
+.cols{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
 .inbox-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .inbox-head .label{margin:0}
 .tabs{display:flex;gap:14px}
@@ -150,7 +150,9 @@ td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line2);vertical-align:
 .xq .cname:hover{text-decoration:underline;text-underline-offset:3px}
 .xq .type{display:block;color:var(--muted);font-size:13px;margin-top:3px}
 /* Status: the link to slide 4's queue, so it reads at slide scale */
-.xq .st{font-size:14px;font-weight:500;color:var(--ink);white-space:normal;align-items:flex-start;line-height:1.35}
+.xq .st{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;align-items:flex-start;line-height:1.35}
+.xq .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.toast.dr{left:calc(100% - 330px);bottom:212px}
 .xq .st::before{width:12px;height:12px;margin-top:2px}
 .xq .st.gray{color:var(--muted)}
 .xq td.due{white-space:nowrap;color:var(--ink);font-weight:500}
@@ -292,7 +294,7 @@ td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line2);vertical-align:
 <div class="guide" id="guide"></div>
 
 <!-- Bump ?v= whenever assets/data.js changes: GitHub Pages lets browsers cache it for 10 minutes. -->
-<script src="assets/data.js?v=2026-11-27d"></script>
+<script src="assets/data.js?v=2026-11-27e"></script>
 <script>
 /* ======================= State ======================= */
 const S = {route:'signals', sel:0, filter:'all', st:{}, edits:{}, reviewed:{}, checks:[false,false,false], editing:false,
@@ -325,7 +327,7 @@ const fmtH = h => (Math.round(h*10)/10).toString().replace(/\.0$/,'');
 const I = {search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>'};
 const person = id => { const p = PEOPLE[id]; return `<span class="ini" title="${p.name}">${p.ini}</span>`; };
 const logo = (c, xl) => `<span class="cl-ico${xl?' xl':''}${c.logo?' has-logo':''}">${c.logo?`<img src="assets/logos/${c.logo}.svg" alt="" onerror="this.parentNode.classList.remove('has-logo');this.remove()">`:''}<b>${esc(c.ini)}</b></span>`;
-const rowStatus = (r, st) => st==='queued' ? `<span class="st green">Approved · queued for delivery</span>` : st==='dismissed' ? `<span class="st gray">Dismissed</span>` : `<span class="st ${r.tone}">${r.st}</span>`;
+const rowStatus = (r, st) => st==='queued' ? `<span class="st green">Approved · queued</span>` : st==='dismissed' ? `<span class="st gray">Dismissed</span>` : `<span class="st ${r.tone}">${r.st}</span>`;
 const kpi = (n, label) => `<div class="kpi"><b>${n}</b><span>${label}</span></div>`;
 
 /* ======================= Views ======================= */
@@ -381,7 +383,7 @@ function signalsView(){
    <div class="pagehead">
      <div><h1>Signals &amp; actions</h1><div class="sub">Monday 30 November · morning check 6:10 AM</div></div>
      <div class="kpis">
-       ${kpi(pend.length, `awaiting approval, all signals`)}
+       ${kpi(pend.length, `drafts awaiting approval, all signals`)}
        ${kpi(pend.length?dueText(pend[0].r):'—', 'next deadline')}
        ${kpi(SIGNALS.length+screened, 'signals screened since Friday')}
        ${kpi(fmtH(hrs)+' h', 'analyst time saved (est.)')}
@@ -404,10 +406,10 @@ function signalsView(){
          ${nPendHere?`<button class="btn primary" data-open="${rows.find(x=>!S.st[x.key]).key}">Review ${nPendHere} draft${nPendHere>1?'s':''}</button>`:''}</div>
        ${nPendHere?'':`<div class="caught"><b>All clients handled for this signal.</b> Approved advisories wait in Client delivery.</div>`}
        <table class="xq">
-         <thead><tr><th style="width:17%">Client</th><th style="width:15%">Status</th><th style="width:25%">Why exposed</th><th style="width:22%">Proposed action</th><th>Owner</th><th>Due</th><th><span class="sr">Actions</span></th></tr></thead>
+         <thead><tr><th style="width:16%">Client</th><th>Status</th><th style="width:26%">Why exposed</th><th style="width:21%">Proposed action</th><th>Owner</th><th>Due</th><th><span class="sr">Actions</span></th></tr></thead>
          <tbody>${rows.map(rowView).join('')}</tbody>
        </table>
-       <button class="pipe" data-go="advisories" title="Open advisories"><span class="flow">Draft advisory <span class="ct">${p.draft}</span><span class="arrow">→</span>Human review <span class="ct">${p.review}</span><span class="arrow">→</span>Client delivery <span class="ct">${p.delivery}</span></span><span class="note">Nothing reaches a client without advisor approval</span></button>     </section>
+       <button class="pipe" data-go="advisories" title="Open advisories"><span class="flow">This signal: Draft advisory <span class="ct">${p.draft}</span><span class="arrow">→</span>Human review <span class="ct">${p.review}</span><span class="arrow">→</span>Client delivery <span class="ct">${p.delivery}</span></span><span class="note">Nothing reaches a client without advisor approval</span></button>     </section>
    </div>`;
 }
 
@@ -419,7 +421,7 @@ function rowView({r, key}){
   return `<tr class="${st||''}">
      <td><button class="cname" data-client="${r.c}">${c.name}</button><small class="type">Watched rule: ${r.rule}</small></td>
      <td>${rowStatus(r, st)}</td>
-     <td>${r.why}</td>
+     <td><span class="clamp" title="${esc(r.why)}">${r.why}</span></td>
      <td>${r.act}<small class="type">${r.type} draft${S.edits[key]?' · edited by you':''} · saves ~${fmtH(r.hrs)} h</small></td>
      <td>${person(c.owner)}</td>
      <td class="due">${dueText(r)}</td>
@@ -447,8 +449,9 @@ function clientsView(){
 
 function advisories(){
   const fromRows = rowsAll().filter(x=>S.st[x.key]!=='dismissed').map(x=>({key:x.key, title:x.r.act, c:x.r.c, type:x.r.type, due:dueText(x.r),
-    st: S.st[x.key]==='queued'?'Approved · queued for delivery':'Draft · waiting for approval', tone:S.st[x.key]==='queued'?'green':'yel', who:CLIENTS[x.r.c].owner}));
-  return [...fromRows, ...STATIC_ADV.map(a=>({key:'static:'+a.id, title:a.title, c:a.c, type:a.type, due:'—', st:a.st, tone:a.tone, who:a.who}))];
+    st: S.st[x.key]==='queued'?'Approved · queued for delivery':'Draft · waiting for approval', tone:S.st[x.key]==='queued'?'green':'', who:CLIENTS[x.r.c].owner}));
+  /* deck colours mark slide-4 statuses only: draft and review states get the neutral dot */
+  return [...fromRows, ...STATIC_ADV.map(a=>({key:'static:'+a.id, title:a.title, c:a.c, type:a.type, due:'—', st:a.st, tone:a.tone==='lav'?'':a.tone, who:a.who}))];
 }
 function advisoriesView(){
   const p = pipe(); const list = advisories();
@@ -474,7 +477,7 @@ function openDrawer(kind, id, opts={}){
   if(S.drawer && S.drawer.kind==='draft' && S.editing) saveEdits(S.drawer.id, true);
   if(!S.drawer) S.lastFocus = document.activeElement;
   S.drawer = {kind, id};
-  if(kind==='draft'){ S.editing = !!opts.edit; if(!opts.keepChecks) S.checks=[false,false,false]; if(!id.startsWith('static:')){ S.reviewed[id]=true; render(); } }
+  if(kind==='draft'){ S.editing = !!opts.edit; if(!opts.keepChecks) S.checks=[false,false,false]; }
   renderDrawer();
   $('drawer').classList.add('show'); $('scrim').classList.add('show');
   setTimeout(()=>{ const h=$('dTitle'); if(h) h.focus(); }, 30);
@@ -498,7 +501,7 @@ function renderDrawer(){
   const d = S.drawer; if(!d) return;
   if(d.kind==='client') return renderClient(d.id);
   const k = d.id, a = draftFor(k), c = allClients()[a.c], st = S.st[k];
-  const status = a.readonly ? `<span class="st ${a.tone}">${a.st}</span>` : st==='queued' ? `<span class="st green">Approved · queued for delivery</span>` : `<span class="st yel">Draft ${a.type.toLowerCase()} · waiting for approval</span>`;
+  const status = a.readonly ? `<span class="st ${a.tone==='lav'?'':a.tone}">${a.st}</span>` : st==='queued' ? `<span class="st green">Approved · queued for delivery</span>` : `<span class="st">Draft ${a.type.toLowerCase()} · waiting for approval</span>`;
   const head = `<div class="dhead"><button class="x" data-close="1" aria-label="Close">×</button>
      <div class="top-row">${status}${!a.readonly&&S.edits[k]?'<span class="muted" style="font-size:13.5px">Edited by you</span>':''}${a.readonly?'':(()=>{ const rows=sigRows(a.sig); return `<span class="muted seq">Draft ${rows.findIndex(y=>y.key===k)+1} of ${rows.length} for this signal</span>`; })()}</div>
      <h3 id="dTitle" tabindex="-1">${a.title}</h3>
@@ -632,6 +635,7 @@ let toastTimer, undoFn=null;
 function toast(text, undo){
   $('toastText').textContent = text; undoFn = undo||null;
   $('toastUndo').style.display = undo?'':'none';
+  $('toast').classList.toggle('dr', !!S.drawer);   /* inside the drawer, above its footer, so it never covers Approve */
   $('toast').classList.add('show'); clearTimeout(toastTimer);
   toastTimer = setTimeout(hideToast, 6000);
 }
@@ -680,11 +684,12 @@ document.addEventListener('click', e=>{
   if(d.close){ closeDrawer(); return; }
   if(d.editdraft){ const k=d.editdraft;
     if(S.editing){ saveEdits(k); renderDrawer(); render(); }
-    else { S.editing=true; renderDrawer(); const el=$('letter'); if(el) el.focus(); }
+    else { S.editing=true; S.reviewed[k]=true; render(); renderDrawer(); const el=$('letter'); if(el) el.focus(); }
     return; }
   if(d.queue){ const k=d.queue; if(!S.checks.every(Boolean)||S.editing) return; const x=rowByKey(k), nx=nextPending(k);
-    S.st[k]='queued';
-    if(nx){ openDrawer('draft', nx.key); render(); } else closeDrawer();   /* move straight on to the next draft */
+    S.st[k]='queued'; renderDrawer(); render();
+    /* hold the approved state for a moment so the advisor sees it, then move on */
+    setTimeout(()=>{ if(!S.drawer || S.drawer.id!==k || S.st[k]!=='queued') return; if(nx && !S.st[nx.key]){ openDrawer('draft', nx.key); render(); } else closeDrawer(); }, 1400);
     toast(`${x.r.type} queued for delivery to ${CLIENTS[x.r.c].name}.${nx?` Next: ${CLIENTS[nx.r.c].name}.`:''}`, ()=>{ delete S.st[k]; render(); renderDrawer(); });
     return; }
   if(d.client){ openDrawer('client', d.client); return; }
@@ -701,7 +706,10 @@ document.addEventListener('change', e=>{
   const t=e.target;
   if(t.dataset.check!==undefined && S.drawer){
     /* only the footer changes: re-rendering the letter would wipe unsaved edits */
-    S.checks[+t.dataset.check]=t.checked; const f=$('dfoot'); if(f) f.outerHTML = draftFoot(S.drawer.id);
+    S.checks[+t.dataset.check]=t.checked;
+    /* a draft enters Human review when the advisor starts checking it, not when it is merely opened */
+    if(S.checks.some(Boolean) && !S.reviewed[S.drawer.id]){ S.reviewed[S.drawer.id]=true; render(); }
+    const f=$('dfoot'); if(f) f.outerHTML = draftFoot(S.drawer.id);
     const el=document.querySelector(`[data-check="${t.dataset.check}"]`); if(el) el.focus(); }
   if(t.dataset.use){ const f=S.form; f.uses = t.checked? [...f.uses,t.dataset.use] : f.uses.filter(x=>x!==t.dataset.use); renderAdd(); }
   if(t.id==='fInd'){ S.form.ind=t.value; S.form.read=false; renderAdd(); }

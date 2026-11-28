@@ -68,7 +68,7 @@ const SIGNALS = [
    trust:'Single source: company announcement', source:null,
    changed:'Juniper Market plans to start selling in Germany and France in Q2 2027. EU customers bring GDPR obligations, and its pricing engine needs a check against GDPR’s rules on automated decisions.',
    rows:[
-    {c:'juniper', why:'Selling to EU consumers from Q2 2027; customer data and pricing profiles will move between the EU and the US.', st:'New obligations', tone:'lav',
+    {c:'juniper', why:'Selling to EU consumers from Q2 2027; customer data and pricing profiles will move between the EU and the US.', st:'New obligations', tone:'none',
      act:'Draft GDPR readiness plan for the EU launch', due:'Due Jan 8', type:'Plan', hrs:3, rule:'GDPR',
      subject:'EU launch: GDPR readiness plan (draft)',
      body:L(`<p>Hi Sam,</p><p>Congratulations on the EU launch. Before Juniper sells in Germany and France in Q2 2027, we suggest four workstreams:</p><ol><li>Appoint an EU representative, unless Juniper sets up an EU entity.<sup>1</sup></li><li>Update the privacy notice and cookie consent for EU visitors.</li><li>Map transfers of EU customer data to US systems and put a transfer mechanism in place.</li><li>Review the pricing engine against GDPR’s rules on automated decisions and profiling.<sup>1</sup></li></ol><p>We can turn this into a timeline once your launch date is fixed.</p><p>Malvika Singh, Northlake Privacy Advisory</p>`),
