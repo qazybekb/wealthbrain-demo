@@ -332,7 +332,7 @@ function draftData(k){
 }
 function draftView(k){
   const a=draftData(k), c=allClients()[a.c], st=S.st[k];
-  const chip = a.ro ? `<span class="status ${a.tone==='lav'?'':a.tone}">${a.st}</span>` : st==='queued' ? '<span class="status green">Queued for delivery</span>' : `<span class="status">Draft · ${a.type}</span>`;
+  const chip = a.ro ? `<span class="status ${a.tone==='lav'?'':a.tone}">${a.st}</span>` : st==='queued' ? '<span class="status green">Queued for delivery</span>' : `<span class="status">Draft ${a.type.toLowerCase()} for the client</span>`;
   return `<div style="margin-top:12px">${chip}${!a.ro&&S.edits[k]?' <span class="status lav">Edited by you</span>':''}</div>
    <h2>${a.title}</h2>
    <div class="metarow"><span>Client <b>${c.name}</b></span><span>To <b>${c.contact}</b></span>${a.due?`<span><b>${a.due}</b></span>`:''}</div>
